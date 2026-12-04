@@ -119,3 +119,8 @@ def test_correct_refusal_passes(monkeypatch):
 def test_required_reply_facts():
     assert harness.missing_reply_facts("Fare is ₹19,000.", [["19,000", "19000"]]) == []
     assert harness.missing_reply_facts("Fare is ₹9,000.", [["19,000", "19000"]]) == [["19,000", "19000"]]
+
+
+def test_reply_matching_ignores_unicode_spaces():
+    # regression test: gpt-oss wrote "20 kg" and the v3 harness wrongly failed T14
+    assert harness.missing_reply_facts("up to 20 kg and ₹100 per kg", [["20 kg"], ["100"]]) == []

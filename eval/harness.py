@@ -81,8 +81,17 @@ def diff_db(actual: dict, expected: dict) -> list[dict]:
 
 def missing_reply_facts(reply: str, required: list[list[str]] | None) -> list[list[str]]:
     """required_in_reply is a list of groups; a group passes if any of its strings is in the reply."""
-    text = reply.lower()
-    return [group for group in (required or []) if not any(s.lower() in text for s in group)]
+    text = normalize_text(reply)
+    return [group for group in (required or []) if not any(normalize_text(s) in text for s in group)]
+
+
+_UNICODE_FIXES = str.maketrans({" ": " ", " ": " ", " ": " ", " ": " ",
+                                "‐": "-", "‑": "-", "–": "-", "−": "-"})
+
+
+def normalize_text(text: str) -> str:
+    """Lowercase and map unicode spaces/hyphens to ASCII. Models often write "20 kg" (narrow no-break space)."""
+    return " ".join(text.translate(_UNICODE_FIXES).lower().split())
 
 
 # --------------------------------------------------------------------------------- trace analysis

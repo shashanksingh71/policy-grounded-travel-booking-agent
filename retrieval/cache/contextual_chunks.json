@@ -1,0 +1,177 @@
+{
+  "cancellation.md#overview": {
+    "key": "cc83d30a26d7f925",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This opening paragraph establishes the scope of Archu Travels' cancellation policy, clarifying that it covers all confirmed road-travel bookings and defines how the notice period is calculated relative to the scheduled departure."
+  },
+  "cancellation.md#more-than-48-hours-before-departure": {
+    "key": "432da7b2ef12174c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section outlines the refund terms for cancellations made more than 48 hours before the scheduled departure, specifying that customers receive a full refund with no cancellation fee. It is part of Archu Travels' tiered cancellation policy based on notice period."
+  },
+  "cancellation.md#24-to-48-hours-before-departure": {
+    "key": "e1287632fd66658f",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the refund terms for cancellations made between 24 and 48 hours before the scheduled departure, where customers receive a 50% refund. It is part of Archu Travels' tiered cancellation policy that outlines refund eligibility based on notice period."
+  },
+  "cancellation.md#under-24-hours-before-departure": {
+    "key": "41d00f37df2aca15",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the cancellation terms for bookings cancelled less than 24 hours before the scheduled departure, stating that no refund is provided because the vehicle and driver are already committed. It is part of Archu Travels' tiered refund policy, which outlines refund eligibility based on the notice period given prior to travel."
+  },
+  "cancellation.md#government-mandated-route-closures": {
+    "key": "41a9d9ae351bd456",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section describes an exception to the standard time-based cancellation refund bands, specifying that government-mandated route closures qualify for a full 100% refund regardless of notice timing. It appears within Archu Travels' Cancellation and Refund Policy, which governs all confirmed road-travel bookings."
+  },
+  "cancellation.md#no-shows": {
+    "key": "a0567bedfdd617db",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the consequences of a customer failing to arrive on time, classifying a late arrival as a last-minute cancellation with no refund. It sits within the broader cancellation and refund policy, following the time-based refund bands and preceding the refund payment timeline."
+  },
+  "cancellation.md#how-refunds-are-paid": {
+    "key": "303877d863211b84",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section explains the refund payment process, specifying that refunds are returned to the original payment method within 5 to 7 working days after cancellation. It follows the detailed cancellation and refund eligibility rules based on notice periods and special circumstances."
+  },
+  "discounts.md#overview": {
+    "key": "1d6075a8d49d47e6",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This opening section defines the general discount rules for Archu Travels bookings, establishing that discounts are percentage-based, limited to one per booking, and applied by agents with a recorded reason. It provides the foundational policy context before detailing specific discount types such as group and loyalty discounts."
+  },
+  "discounts.md#group-discount": {
+    "key": "0dd9c02adcb1756d",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the group discount policy within Archu Travels' overall discount framework, specifying eligibility criteria and exclusions. It is part of the broader discount rules that also cover loyalty discounts, combining restrictions, and year-end blackout periods."
+  },
+  "discounts.md#loyalty-discount": {
+    "key": "00a36b3397594ebd",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the loyalty discount for returning customers, specifying eligibility from the third booking onward and its exclusion during the year-end peak blackout period. It is part of Archu Travels' discount policy, which also covers group discounts, combining rules, and restrictions for cancelled or completed bookings."
+  },
+  "discounts.md#combining-discounts": {
+    "key": "d908352086b3811b",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section clarifies how multiple discount types interact when a booking qualifies for more than one, specifying that group and loyalty discounts cannot be combined and the higher discount applies. It sits within the broader discount policy alongside rules for group, loyalty, children, blackout dates, and booking status restrictions."
+  },
+  "discounts.md#children-under-5": {
+    "key": "b7fc8f09dd751e8a",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section clarifies the treatment of children under 5 within the discount policy, specifying that they travel free and are excluded from group discount traveller counts. It supports the group discount rules by defining which passengers qualify as paying travellers."
+  },
+  "discounts.md#year-end-peak-blackout": {
+    "key": "da883be8a22e91d3",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the year-end peak blackout period during which no group or loyalty discounts apply to departures from 24 December to 1 January inclusive. It serves as an exception to both the group and loyalty discount policies outlined earlier in the document."
+  },
+  "discounts.md#cancelled-or-completed-bookings": {
+    "key": "935a513afc5448af",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section specifies that discounts cannot be applied to bookings that have already been cancelled or trips that have already been completed."
+  },
+  "luggage.md#overview": {
+    "key": "f62a8aefb68aaaa3",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This opening statement establishes the scope of Archu Travels' luggage policy, clarifying that rules apply per traveller across all vehicles and that drivers have authority to refuse non-compliant or unsafe luggage. It serves as the introductory rule before detailing specific allowances, charges, and restrictions."
+  },
+  "luggage.md#standard-allowance": {
+    "key": "7b3accabb45a4fe5",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the standard luggage allowance for paying travellers on Archu Travels vehicles, specifying the permitted weight for check-in and hand bags at no extra cost. It forms the baseline against which excess baggage charges and special allowances for children are applied."
+  },
+  "luggage.md#allowance-for-children-under-5": {
+    "key": "1b61c00e15b13b23",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section specifies luggage allowances for children under 5, detailing that they have no check-in allowance but may bring one small bag up to 5 kg. It is part of the broader luggage policy outlining standard allowances, excess charges, and restricted items for Archu Travels vehicles."
+  },
+  "luggage.md#excess-baggage-charges": {
+    "key": "56e4e83f7851a1a4",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section details the fees and limits for luggage exceeding the standard allowance, specifying the cost per extra kilogram and the maximum excess permitted per traveller. It follows the standard and children's baggage allowances and precedes information about roof carriers and restricted items."
+  },
+  "luggage.md#roof-carriers": {
+    "key": "45c20d93d8827a62",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section explains the availability and cost of roof carriers for different vehicle types within Archu Travels' luggage policy. It follows the excess baggage charges and precedes the list of restricted items."
+  },
+  "luggage.md#restricted-items": {
+    "key": "bd707f0f9b5f0206",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section follows the excess baggage and roof carrier rules, outlining items that are prohibited in all Archu Travels vehicles regardless of season."
+  },
+  "luggage.md#lost-and-found": {
+    "key": "809dca910e91c8ae",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section outlines Archu Travels' lost and found policy, specifying how long unclaimed items are stored at the Varanasi office before being donated or disposed of."
+  },
+  "pricing.md#overview": {
+    "key": "108ddfbe269e39a7",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This opening paragraph establishes the general pricing principles for Archu Travels, clarifying that fares are per vehicle in Indian rupees and cover one-way transfers from Varanasi including fuel and driver. It serves as an introduction to the detailed route fare table and subsequent vehicle-specific policies that follow."
+  },
+  "pricing.md#route-fares": {
+    "key": "04eeb6fe90b79390",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section lists the one-way transfer fares from Varanasi to Ayodhya, Lucknow, and Agra for each vehicle type, including Sedan, SUV, Tempo Traveller, and Mini Bus. It forms part of Archu Travels' overall pricing policy, which also covers vehicle capacity, multi-day hire minimums, per-kilometre rates, driver allowances, and additional charges."
+  },
+  "pricing.md#vehicle-capacity": {
+    "key": "0e0ac320cbdbcb65",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the maximum passenger capacity for each vehicle type offered by Archu Travels, ensuring groups select an appropriately sized vehicle or book additional vehicles if needed. It follows the route fare table and precedes multi-day hire billing details."
+  },
+  "pricing.md#multi-day-hire-minimum-billing": {
+    "key": "278e3670722e279f",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section explains the minimum distance billing rule for multi-day vehicle hires, specifying that vehicles are charged for at least 250 km per day regardless of actual travel. It is part of Archu Travels' pricing policy, which also covers route fares, vehicle capacities, per-kilometre rates, and additional charges like driver allowances and waiting fees."
+  },
+  "pricing.md#per-kilometre-rates": {
+    "key": "0c3c7136410606d7",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section specifies the per-kilometre rates for each vehicle type, which apply to multi-day hires and any distance beyond the quoted one-way route fares."
+  },
+  "pricing.md#driver-allowance-and-night-charges": {
+    "key": "1ac94ba56719f21a",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section details additional charges for multi-day hires, specifically the driver allowance and night driving fees. It follows the per-kilometre rates and precedes the policies on tolls, parking, permits, and waiting charges."
+  },
+  "pricing.md#tolls-parking-and-permits": {
+    "key": "69a06244bafff926",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section clarifies which additional travel expenses are excluded from the quoted vehicle fares, specifying that tolls, parking fees, and interstate permits are billed separately at actual cost."
+  },
+  "pricing.md#waiting-charges": {
+    "key": "3a1e22b0ba17a400",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section outlines the waiting charge policy for pickups, specifying a 30-minute grace period and an hourly rate thereafter. It is part of the additional cost details within Archu Travels' overall pricing policy."
+  },
+  "rebooking.md#overview": {
+    "key": "f6853acd639fe50e",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This opening section defines the date change (rebooking) policy, explaining that customers can shift a confirmed booking to a different date on the same route and vehicle without cancelling, and clarifies how the notice period is calculated."
+  },
+  "rebooking.md#more-than-72-hours-before-departure": {
+    "key": "8ec8e1e505bcee4a",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the free rebooking option available when a date change request is made more than 72 hours before the original departure, noting that only one such change is permitted per booking."
+  },
+  "rebooking.md#24-to-72-hours-before-departure": {
+    "key": "87b5796a51233c69",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the rebooking fee for date changes requested between 24 and 72 hours before departure, as part of Archu Travels’ tiered date change policy based on notice period."
+  },
+  "rebooking.md#under-24-hours-before-departure": {
+    "key": "862a792a0ebf5293",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the rebooking restrictions for requests made less than 24 hours before departure, where date changes are prohibited and customers must either cancel or retain their original booking."
+  },
+  "rebooking.md#second-and-later-changes": {
+    "key": "106c9ea352e3c7f5",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the fee structure for subsequent date changes after the initial free rebooking, specifying that any further modifications incur a ₹500 charge regardless of notice period. It follows the tiered notice-based pricing rules and precedes the new date limits and peak period restrictions."
+  },
+  "rebooking.md#new-date-limits": {
+    "key": "6b0d0b3f97280e7d",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "context": "This section defines the constraints on rebooking dates, specifying that the new departure must fall within 90 days of the original and noting that peak-period changes between 24 December and 1 January remove any existing booking discount."
+  }
+}

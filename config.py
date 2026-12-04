@@ -32,12 +32,14 @@ RESULTS_DIR = EVAL_DIR / "results"
 PROVIDER = "nvidia-nim"
 API_KEY_ENV = "NVIDIA_API_KEY"
 
-# Frontier-scale reasoning model that runs the agent by default (free trial endpoint on build.nvidia.com).
-AGENT_MODEL = os.getenv("AGENT_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
-# Smaller Nemotron 3 model: the comparison point in Part 7.
-SMALL_MODEL = os.getenv("SMALL_MODEL", "nvidia/nemotron-3-super-120b-a12b")
-# Model that writes the contextual prefixes (Part 4.2). Offline, bulk: the fastest Nemotron 3, thinking off.
-CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "nvidia/nemotron-3-nano-30b-a3b")
+# Model that runs the agent by default. Nemotron 3.5 Super is the default because the free NIM
+# trial endpoint for Nemotron 3 Ultra slowed to ~38 s per task on 2026-12-04 (see README → Results).
+AGENT_MODEL = os.getenv("AGENT_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+# Comparison model for Part 7: the frontier-scale Nemotron 3 Ultra.
+# (nemotron-3-super-120b-a12b and nemotron-3-nano-30b-a3b reached end of life on NIM in Sep/Oct 2026.)
+COMPARE_MODEL = os.getenv("COMPARE_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
+# Model that writes the contextual prefixes (Part 4.2). Offline bulk job, run with thinking off.
+CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
 # Nemotron 3's reasoning ("thinking") mode for the agent: better decisions, slower replies.
 AGENT_THINKING = os.getenv("AGENT_THINKING", "on").lower() in {"on", "1", "true", "yes"}
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "4096"))  # room for reasoning plus the reply
@@ -45,15 +47,14 @@ MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "4096"))  # room for reas
 # Human-readable labels used in result tables.
 MODEL_LABELS = {
     "nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 3 Ultra 550B (NIM)",
-    "nvidia/nemotron-3-super-120b-a12b": "Nemotron 3 Super 120B (NIM)",
-    "nvidia/nemotron-3-nano-30b-a3b": "Nemotron 3 Nano 30B (NIM)",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": "Nemotron 3.5 Super VL 120B (NIM)",
 }
 
 # ---- Local retrieval models (free, run on your CPU) -------------------------------
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RETRIEVE_K = int(os.getenv("RETRIEVE_K", "10"))  # candidates from hybrid search
-TOP_N = int(os.getenv("TOP_N", "3"))  # chunks handed to the LLM after reranking
+TOP_N = int(os.getenv("TOP_N", "5"))  # chunks handed to the LLM after reranking (v3: was 3; 5 surfaces exception rules like the year-end blackout)
 
 # ---- Mock world -------------------------------------------------------------------
 # The mock booking world uses a frozen "now", so "departure is in 22 hours" is true

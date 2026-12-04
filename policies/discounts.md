@@ -4,11 +4,11 @@ Discounts are a percentage taken off the booking's base fare. A booking can carr
 
 ## Group discount
 
-Groups of 8 or more travellers on one booking get a 10% discount. Only paying travellers count towards the 8: children under 5 travel free and are not counted.
+Groups of 8 or more travellers on one booking get a 10% discount. Only paying travellers count towards the 8: children under 5 travel free and are not counted. Exception: no group discount for departures from 24 December to 1 January (see Year-end peak blackout).
 
 ## Loyalty discount
 
-Returning customers get a 5% loyalty discount from their 3rd booking onwards, which means they have completed at least 2 earlier trips with Archu Travels.
+Returning customers get a 5% loyalty discount from their 3rd booking onwards, which means they have completed at least 2 earlier trips with Archu Travels. Exception: no loyalty discount for departures from 24 December to 1 January (see Year-end peak blackout).
 
 ## Combining discounts
 
