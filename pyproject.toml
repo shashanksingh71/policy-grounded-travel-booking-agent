@@ -1,0 +1,26 @@
+[project]
+name = "booking-agent-nvidia"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "langchain>=1.5.2",
+    "langchain-core>=1.9.0",
+    "langchain-nvidia-ai-endpoints>=1.5.0",
+    "langgraph>=1.2.25",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "tiktoken>=0.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

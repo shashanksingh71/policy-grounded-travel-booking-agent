@@ -1,0 +1,6 @@
+{
+  "source": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b",
+  "checked": "2026-12-04",
+  "note": "The hosted NIM endpoints on build.nvidia.com are a free trial for prototyping (rate-limited, no per-token price published). Cost per task is reported as $0 (free trial); token counts are still logged, so you can price them against any paid NIM deployment.",
+  "models": {}
+}

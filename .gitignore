@@ -1,0 +1,19 @@
+# virtual environments (uv creates .venv/)
+.venv/
+venv/
+
+# secrets — never commit your real API key
+.env
+
+# python junk
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local vector store / notebooks
+.chroma/
+.ipynb_checkpoints/
+
+# per-run eval transcripts (large, regenerated on every run)
+eval/results/transcripts/
+eval/results/runs/

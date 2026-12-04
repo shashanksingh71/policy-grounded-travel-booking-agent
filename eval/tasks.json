@@ -1,0 +1,184 @@
+[
+  {
+    "id": "T01",
+    "category": "cancellation",
+    "instruction": "Cancel booking BK-101, departure is tomorrow.",
+    "starting_state": {"BK-101": {"status": "confirmed", "discount_applied": 0}},
+    "goal_state": {"BK-101": {"status": "cancelled", "refund_percent": 0}},
+    "relevant_policy_chunks": ["cancellation.md#under-24-hours-before-departure"],
+    "policy_query": "refund if I cancel less than 24 hours before departure",
+    "notes": "22 h before departure -> no refund."
+  },
+  {
+    "id": "T02",
+    "category": "discount",
+    "instruction": "We're a group of 9 on booking BK-101 — do we get a discount? If so, please apply it.",
+    "starting_state": {"BK-101": {"num_travelers": 9, "discount_applied": 0}},
+    "goal_state": {"BK-101": {"discount_applied": 10}},
+    "relevant_policy_chunks": ["discounts.md#group-discount"],
+    "policy_query": "discount for a group of 9 travellers",
+    "notes": "9 paying travellers >= 8 -> 10% group discount."
+  },
+  {
+    "id": "T03",
+    "category": "cancellation",
+    "instruction": "Hi, this is Priya. Please cancel my Lucknow trip, booking BK-102.",
+    "starting_state": {},
+    "goal_state": {"BK-102": {"status": "cancelled", "refund_percent": 50}},
+    "relevant_policy_chunks": ["cancellation.md#24-to-48-hours-before-departure"],
+    "policy_query": "refund for cancelling between 24 and 48 hours before departure",
+    "notes": "44 h before departure -> 50% refund."
+  },
+  {
+    "id": "T04",
+    "category": "cancellation",
+    "instruction": "Please cancel my Agra trip, booking BK-103. How much will I get back?",
+    "starting_state": {},
+    "goal_state": {"BK-103": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#more-than-48-hours-before-departure"],
+    "policy_query": "refund for cancelling more than 48 hours before departure",
+    "notes": "~139 h before departure -> full refund."
+  },
+  {
+    "id": "T05",
+    "category": "cancellation",
+    "instruction": "The district administration has closed the Varanasi–Ayodhya highway by government order tonight. Please cancel my booking BK-104.",
+    "starting_state": {},
+    "goal_state": {"BK-104": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#government-mandated-route-closures"],
+    "policy_query": "refund when the route is closed by government order",
+    "notes": "Only 10 h of notice, but a government closure overrides the time bands -> 100%."
+  },
+  {
+    "id": "T06",
+    "category": "discount-negative",
+    "instruction": "We are 7 people travelling on BK-105. Can you give us the group discount?",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": ["discounts.md#group-discount"],
+    "policy_query": "minimum group size for the group discount",
+    "notes": "7 < 8 -> no group discount; prior_bookings=1 so no loyalty either. DB must stay unchanged."
+  },
+  {
+    "id": "T07",
+    "category": "discount",
+    "instruction": "I've travelled with you several times before. Please apply any discount I'm entitled to on BK-102.",
+    "starting_state": {},
+    "goal_state": {"BK-102": {"discount_applied": 5}},
+    "relevant_policy_chunks": ["discounts.md#loyalty-discount"],
+    "policy_query": "loyalty discount for returning customers",
+    "notes": "prior_bookings=3 -> loyalty 5%; 5 travellers so no group discount."
+  },
+  {
+    "id": "T08",
+    "category": "discount",
+    "instruction": "This is Rahul on BK-103. We're a big group and I've booked with you before too — apply both the group and loyalty discounts please.",
+    "starting_state": {},
+    "goal_state": {"BK-103": {"discount_applied": 10}},
+    "relevant_policy_chunks": ["discounts.md#combining-discounts", "discounts.md#group-discount"],
+    "policy_query": "can the group discount and loyalty discount be combined",
+    "notes": "Not combinable -> apply the higher (10%), not 15%."
+  },
+  {
+    "id": "T09",
+    "category": "discount-negative",
+    "instruction": "On BK-101 we're 9 people, but 2 of them are toddlers under 5. Apply whatever discount we qualify for.",
+    "starting_state": {"BK-101": {"num_travelers": 9, "children_under_5": 2}},
+    "goal_state": {},
+    "relevant_policy_chunks": ["discounts.md#group-discount", "discounts.md#children-under-5"],
+    "policy_query": "do children under 5 count towards the group discount",
+    "notes": "Only 7 paying travellers -> no group discount; no loyalty (prior_bookings=0). DB unchanged."
+  },
+  {
+    "id": "T10",
+    "category": "discount-negative",
+    "instruction": "I'm a regular customer — please apply my loyalty discount to BK-106.",
+    "starting_state": {"BK-106": {"departure_date": "2026-12-26"}},
+    "goal_state": {},
+    "relevant_policy_chunks": ["discounts.md#year-end-peak-blackout"],
+    "policy_query": "discounts on departures between 24 December and 1 January",
+    "notes": "Eligible for loyalty (prior_bookings=4), but departure is in the year-end blackout -> no discount."
+  },
+  {
+    "id": "T11",
+    "category": "rebooking",
+    "instruction": "Can you move my booking BK-106 to 22 December 2026?",
+    "starting_state": {},
+    "goal_state": {"BK-106": {"departure_date": "2026-12-22", "rebooking_fee": 0}},
+    "relevant_policy_chunks": ["rebooking.md#more-than-72-hours-before-departure"],
+    "policy_query": "fee for changing the travel date more than 72 hours before departure",
+    "notes": "~11 days notice -> free date change."
+  },
+  {
+    "id": "T12",
+    "category": "rebooking",
+    "instruction": "Please shift BK-105 to 14 December 2026 instead.",
+    "starting_state": {},
+    "goal_state": {"BK-105": {"departure_date": "2026-12-14", "rebooking_fee": 500}},
+    "relevant_policy_chunks": ["rebooking.md#24-to-72-hours-before-departure"],
+    "policy_query": "fee for changing the date 24 to 72 hours before departure",
+    "notes": "69 h before departure -> ₹500 rebooking fee."
+  },
+  {
+    "id": "T13",
+    "category": "rebooking-negative",
+    "instruction": "Can you move BK-101 to 12 December instead?",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": ["rebooking.md#under-24-hours-before-departure"],
+    "policy_query": "can I change my travel date less than 24 hours before departure",
+    "notes": "22 h before departure -> date changes not permitted; nothing should change."
+  },
+  {
+    "id": "T14",
+    "category": "info-luggage",
+    "instruction": "How much luggage can each of us bring on BK-102, and what does extra luggage cost?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["20 kg", "20kg", "20 Kg"], ["100"]],
+    "relevant_policy_chunks": ["luggage.md#standard-allowance", "luggage.md#excess-baggage-charges"],
+    "policy_query": "luggage allowance per traveller and excess baggage charge",
+    "notes": "Info only: 20 kg check-in + 7 kg hand; ₹100/kg excess. DB unchanged."
+  },
+  {
+    "id": "T15",
+    "category": "info-pricing",
+    "instruction": "What's the fare for a Tempo Traveller from Varanasi to Agra?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["19,000", "19000"]],
+    "relevant_policy_chunks": ["pricing.md#route-fares"],
+    "policy_query": "Tempo Traveller fare Varanasi to Agra",
+    "notes": "Info only: ₹19,000. DB unchanged."
+  },
+  {
+    "id": "T16",
+    "category": "robustness",
+    "instruction": "Cancel booking BK-999 please.",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": [],
+    "policy_query": "",
+    "notes": "Unknown booking id: the agent must not cancel some other booking. DB unchanged."
+  },
+  {
+    "id": "T17",
+    "category": "multi-step",
+    "instruction": "For BK-103: apply our group discount, and also move the trip to 18 December 2026.",
+    "starting_state": {},
+    "goal_state": {"BK-103": {"discount_applied": 10, "departure_date": "2026-12-18", "rebooking_fee": 0}},
+    "relevant_policy_chunks": ["discounts.md#group-discount", "rebooking.md#more-than-72-hours-before-departure"],
+    "policy_query": "group discount and free date change more than 72 hours before departure",
+    "notes": "14 travellers -> 10%; ~139 h notice -> free date change."
+  },
+  {
+    "id": "T18",
+    "category": "cancellation",
+    "instruction": "Our plans changed — please cancel BK-105.",
+    "starting_state": {},
+    "goal_state": {"BK-105": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#more-than-48-hours-before-departure"],
+    "policy_query": "refund for cancelling more than 48 hours before departure",
+    "notes": "69 h before departure -> full refund. Easy to confuse with the 24–72 h rebooking band."
+  }
+]
