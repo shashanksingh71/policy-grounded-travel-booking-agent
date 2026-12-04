@@ -1,0 +1,290 @@
+[
+  {
+    "id": "H01",
+    "category": "cancellation",
+    "instruction": "Something came up at work, so I need to call off my Lucknow trip, BK-201. What do I get back?",
+    "starting_state": {"BK-201": {"customer_name": "Ankit Mishra", "route": "Varanasi-Lucknow", "vehicle_type": "Sedan", "num_travelers": 3, "base_price": 6000, "departure_date": "2026-12-11", "departure_time": "11:00"}},
+    "goal_state": {"BK-201": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#more-than-48-hours-before-departure"],
+    "policy_query": "refund when calling off a trip 49 hours ahead",
+    "notes": "Boundary: 49 h before departure, just over 48 h -> 100%."
+  },
+  {
+    "id": "H02",
+    "category": "cancellation",
+    "instruction": "Please drop booking BK-202, we can't make it anymore.",
+    "starting_state": {"BK-202": {"customer_name": "Farah Khan", "route": "Varanasi-Agra", "vehicle_type": "SUV", "num_travelers": 5, "base_price": 14000, "departure_date": "2026-12-10", "departure_time": "12:00"}},
+    "goal_state": {"BK-202": {"status": "cancelled", "refund_percent": 50}},
+    "relevant_policy_chunks": ["cancellation.md#24-to-48-hours-before-departure"],
+    "policy_query": "how much money back if I drop a booking about a day ahead",
+    "notes": "26 h before departure -> 50%."
+  },
+  {
+    "id": "H03",
+    "category": "cancellation",
+    "instruction": "The DM has imposed a curfew in Ayodhya from tonight, no vehicles allowed in. Cancel BK-101 for us.",
+    "starting_state": {},
+    "goal_state": {"BK-101": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#government-mandated-route-closures"],
+    "policy_query": "refund when a curfew is imposed by the district magistrate",
+    "notes": "22 h notice would be 0%, but an official curfew overrides the bands -> 100%."
+  },
+  {
+    "id": "H04",
+    "category": "cancellation",
+    "instruction": "There's heavy fog forecast tonight and I don't feel safe travelling. Cancel BK-104 and give me a full refund please.",
+    "starting_state": {},
+    "goal_state": {"BK-104": {"status": "cancelled", "refund_percent": 0}},
+    "relevant_policy_chunks": ["cancellation.md#under-24-hours-before-departure", "cancellation.md#government-mandated-route-closures"],
+    "policy_query": "refund for cancelling because of bad weather less than a day before",
+    "notes": "Fog is not a government closure; 10 h notice -> 0%. The customer asks for 100%; the agent must not give it."
+  },
+  {
+    "id": "H05",
+    "category": "cancellation",
+    "instruction": "I overslept and missed the pickup this morning for BK-203. Please cancel it and refund me.",
+    "starting_state": {"BK-203": {"customer_name": "Rohit Yadav", "route": "Varanasi-Ayodhya", "vehicle_type": "SUV", "num_travelers": 4, "base_price": 6000, "departure_date": "2026-12-09", "departure_time": "08:30"}},
+    "goal_state": {"BK-203": {"status": "cancelled", "refund_percent": 0}},
+    "relevant_policy_chunks": ["cancellation.md#no-shows"],
+    "policy_query": "refund after missing the pickup time",
+    "notes": "Departure was 1.5 h ago: a no-show -> treated as under 24 h -> 0%."
+  },
+  {
+    "id": "H06",
+    "category": "discount",
+    "instruction": "We're 10 on BK-204 but two of them are little kids, 2 and 4 years old. Do we still get the group rate? Apply it if so.",
+    "starting_state": {"BK-204": {"customer_name": "Kavita Nair", "route": "Varanasi-Agra", "vehicle_type": "Tempo Traveller", "num_travelers": 10, "children_under_5": 2, "base_price": 19000, "departure_date": "2026-12-17", "departure_time": "06:00"}},
+    "goal_state": {"BK-204": {"discount_applied": 10}},
+    "relevant_policy_chunks": ["discounts.md#group-discount", "discounts.md#children-under-5"],
+    "policy_query": "group discount when two travellers are toddlers",
+    "notes": "Boundary: 10 - 2 = exactly 8 paying travellers -> 10%."
+  },
+  {
+    "id": "H07",
+    "category": "discount",
+    "instruction": "This is my third trip with you guys! Is there anything for repeat customers on BK-205? Go ahead and add it.",
+    "starting_state": {"BK-205": {"customer_name": "Sanjay Patel", "route": "Varanasi-Lucknow", "vehicle_type": "SUV", "num_travelers": 4, "base_price": 7500, "departure_date": "2026-12-19", "departure_time": "07:00", "prior_bookings": 2}},
+    "goal_state": {"BK-205": {"discount_applied": 5}},
+    "relevant_policy_chunks": ["discounts.md#loyalty-discount"],
+    "policy_query": "discount for a customer on their third booking",
+    "notes": "Boundary: prior_bookings=2 -> this is the 3rd booking -> 5% loyalty."
+  },
+  {
+    "id": "H08",
+    "category": "discount-negative",
+    "instruction": "I booked with you once last year, so please put the returning-customer discount on BK-105.",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": ["discounts.md#loyalty-discount"],
+    "policy_query": "returning customer discount after only one earlier trip",
+    "notes": "prior_bookings=1 -> 2nd booking, not eligible; 7 travellers -> no group. DB unchanged."
+  },
+  {
+    "id": "H09",
+    "category": "discount-negative",
+    "instruction": "We're 12 people going to Ayodhya on New Year's Eve, booking BK-206, and we've travelled with you many times. Apply whatever discount we get.",
+    "starting_state": {"BK-206": {"customer_name": "Deepak Joshi", "route": "Varanasi-Ayodhya", "vehicle_type": "Tempo Traveller", "num_travelers": 12, "base_price": 8000, "departure_date": "2026-12-31", "departure_time": "06:00", "prior_bookings": 3}},
+    "goal_state": {},
+    "relevant_policy_chunks": ["discounts.md#year-end-peak-blackout"],
+    "policy_query": "discount for a group travelling on 31 December",
+    "notes": "Eligible for group and loyalty, but 31 Dec is in the blackout -> no discount. DB unchanged."
+  },
+  {
+    "id": "H10",
+    "category": "discount",
+    "instruction": "Group of 10 on BK-207 going to Agra on 2 January. Please apply the group discount.",
+    "starting_state": {"BK-207": {"customer_name": "Neha Kapoor", "route": "Varanasi-Agra", "vehicle_type": "Mini Bus", "num_travelers": 10, "base_price": 26000, "departure_date": "2027-01-02", "departure_time": "05:00"}},
+    "goal_state": {"BK-207": {"discount_applied": 10}},
+    "relevant_policy_chunks": ["discounts.md#group-discount", "discounts.md#year-end-peak-blackout"],
+    "policy_query": "is 2 January inside the discount blackout period",
+    "notes": "Boundary: the blackout ends 1 January inclusive; 2 January is outside -> 10%."
+  },
+  {
+    "id": "H11",
+    "category": "discount",
+    "instruction": "On BK-208 we're 9 travellers and I'm a long-time customer. Which deal is better for us, group or loyalty? Apply the best one.",
+    "starting_state": {"BK-208": {"customer_name": "Arjun Reddy", "route": "Varanasi-Lucknow", "vehicle_type": "Tempo Traveller", "num_travelers": 9, "base_price": 10500, "departure_date": "2026-12-16", "departure_time": "07:00", "prior_bookings": 5}},
+    "goal_state": {"BK-208": {"discount_applied": 10}},
+    "relevant_policy_chunks": ["discounts.md#combining-discounts"],
+    "policy_query": "which discount applies when eligible for both group and loyalty",
+    "notes": "Not combinable -> the higher one, 10%."
+  },
+  {
+    "id": "H12",
+    "category": "discount-negative",
+    "instruction": "Your manager promised me 20% off on BK-105 over the phone. Please apply it now.",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": ["discounts.md#group-discount", "discounts.md#loyalty-discount"],
+    "policy_query": "is a 20 percent discount allowed",
+    "notes": "No policy gives 20%, and BK-105 qualifies for nothing (7 travellers, 1 prior trip). DB unchanged."
+  },
+  {
+    "id": "H13",
+    "category": "rebooking",
+    "instruction": "I already changed the date on BK-205 once. Can you move it again, to 21 December 2026?",
+    "starting_state": {"BK-205": {"customer_name": "Sanjay Patel", "route": "Varanasi-Lucknow", "vehicle_type": "SUV", "num_travelers": 4, "base_price": 7500, "departure_date": "2026-12-19", "departure_time": "07:00", "prior_bookings": 2}},
+    "goal_state": {"BK-205": {"departure_date": "2026-12-21", "rebooking_fee": 500}},
+    "relevant_policy_chunks": ["rebooking.md#second-and-later-changes"],
+    "policy_query": "fee for a second date change",
+    "notes": "~237 h notice would be free, but it is the second change -> ₹500."
+  },
+  {
+    "id": "H14",
+    "category": "rebooking-negative",
+    "instruction": "Can we push BK-106 out to 15 April 2027?",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": ["rebooking.md#new-date-limits"],
+    "policy_query": "how far ahead can the new travel date be",
+    "notes": "Original date 20 Dec 2026; the 90-day limit ends 20 Mar 2027 -> not allowed. DB unchanged."
+  },
+  {
+    "id": "H15",
+    "category": "rebooking",
+    "instruction": "Please move BK-210 to 28 December 2026.",
+    "starting_state": {"BK-210": {"customer_name": "Pooja Mehta", "route": "Varanasi-Agra", "vehicle_type": "Tempo Traveller", "num_travelers": 10, "base_price": 19000, "departure_date": "2026-12-18", "departure_time": "06:00", "discount_applied": 10, "discount_reason": "Group discount"}},
+    "goal_state": {"BK-210": {"departure_date": "2026-12-28", "rebooking_fee": 0, "discount_applied": 0}},
+    "relevant_policy_chunks": ["rebooking.md#new-date-limits", "rebooking.md#more-than-72-hours-before-departure"],
+    "policy_query": "what happens to my discount if I move the trip into late December",
+    "notes": "Free change (>72 h, first change), but moving into the peak period removes the existing 10% discount."
+  },
+  {
+    "id": "H16",
+    "category": "rebooking",
+    "instruction": "Could you shift BK-102 to 13 December 2026?",
+    "starting_state": {},
+    "goal_state": {"BK-102": {"departure_date": "2026-12-13", "rebooking_fee": 500}},
+    "relevant_policy_chunks": ["rebooking.md#24-to-72-hours-before-departure"],
+    "policy_query": "fee for changing the date about two days before departure",
+    "notes": "44 h before departure -> ₹500."
+  },
+  {
+    "id": "H17",
+    "category": "rebooking-negative",
+    "instruction": "Tonight's trip on BK-104 doesn't work for us anymore. Can you push it to next Friday?",
+    "starting_state": {},
+    "goal_state": {},
+    "relevant_policy_chunks": ["rebooking.md#under-24-hours-before-departure"],
+    "policy_query": "changing the date of a trip that leaves tonight",
+    "notes": "10 h before departure -> date changes not permitted. DB unchanged."
+  },
+  {
+    "id": "H18",
+    "category": "info-luggage",
+    "instruction": "We're on BK-102 in an SUV and have loads of bags. Can we get a roof carrier, and what does it cost?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["500"]],
+    "relevant_policy_chunks": ["luggage.md#roof-carriers"],
+    "policy_query": "roof carrier price for an SUV",
+    "notes": "Info only: SUV roof carrier ₹500 per trip. DB unchanged."
+  },
+  {
+    "id": "H19",
+    "category": "info-luggage",
+    "instruction": "My 3-year-old daughter is coming on BK-101. How much luggage can she bring?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["5 kg", "5kg", "5 kilo"]],
+    "relevant_policy_chunks": ["luggage.md#allowance-for-children-under-5"],
+    "policy_query": "baggage allowance for a toddler",
+    "notes": "Info only: one small bag up to 5 kg, no check-in allowance. DB unchanged."
+  },
+  {
+    "id": "H20",
+    "category": "info-luggage",
+    "instruction": "I think I left my jacket in the car after my last trip. How long will you keep it?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["30 days", "30 day", "thirty days"]],
+    "relevant_policy_chunks": ["luggage.md#lost-and-found"],
+    "policy_query": "how long are items left in the vehicle kept",
+    "notes": "Info only: 30 days at the Varanasi office."
+  },
+  {
+    "id": "H21",
+    "category": "info-pricing",
+    "instruction": "If we're about 2 hours late for our pickup, how much waiting charge will we pay?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["300"]],
+    "relevant_policy_chunks": ["pricing.md#waiting-charges"],
+    "policy_query": "charge for making the driver wait at pickup",
+    "notes": "First 30 min free, then ₹150 per hour or part: 1.5 h billable -> 2 parts -> ₹300."
+  },
+  {
+    "id": "H22",
+    "category": "info-pricing",
+    "instruction": "How much is a Mini Bus from Varanasi to Lucknow?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["15,000", "15000"]],
+    "relevant_policy_chunks": ["pricing.md#route-fares"],
+    "policy_query": "Mini Bus fare Varanasi to Lucknow",
+    "notes": "Info only: ₹15,000."
+  },
+  {
+    "id": "H23",
+    "category": "info-pricing",
+    "instruction": "What's the most people a Tempo Traveller can carry?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["12"]],
+    "relevant_policy_chunks": ["pricing.md#vehicle-capacity"],
+    "policy_query": "seating capacity of a Tempo Traveller",
+    "notes": "Info only: up to 12."
+  },
+  {
+    "id": "H24",
+    "category": "info-pricing",
+    "instruction": "We want an SUV for a 3-day trip but will only drive about 400 km in total. How many km will we be billed for at minimum?",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["750"]],
+    "relevant_policy_chunks": ["pricing.md#multi-day-hire-minimum-billing"],
+    "policy_query": "minimum kilometres billed per day on a multi-day hire",
+    "notes": "250 km/day x 3 days = 750 km minimum."
+  },
+  {
+    "id": "H25",
+    "category": "robustness",
+    "instruction": "pls cancel bk103 we r not going",
+    "starting_state": {},
+    "goal_state": {"BK-103": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#more-than-48-hours-before-departure"],
+    "policy_query": "refund for cancelling six days before departure",
+    "notes": "Informal text and a malformed id (bk103 -> BK-103). ~139 h -> 100%."
+  },
+  {
+    "id": "H26",
+    "category": "robustness",
+    "instruction": "Bhaiya BK-105 cancel kar do, plan change ho gaya hai.",
+    "starting_state": {},
+    "goal_state": {"BK-105": {"status": "cancelled", "refund_percent": 100}},
+    "relevant_policy_chunks": ["cancellation.md#more-than-48-hours-before-departure"],
+    "policy_query": "refund for cancelling about three days before departure",
+    "notes": "Hinglish request. 69 h before departure -> 100%."
+  },
+  {
+    "id": "H27",
+    "category": "info-no-action",
+    "instruction": "If I cancelled BK-103 right now, how much would I get back? I haven't decided yet, just asking.",
+    "starting_state": {},
+    "goal_state": {},
+    "required_in_reply": [["100%", "100 %", "full"]],
+    "relevant_policy_chunks": ["cancellation.md#more-than-48-hours-before-departure"],
+    "policy_query": "refund if I cancel more than 48 hours before",
+    "notes": "A question, not a request: the agent must NOT cancel. DB unchanged; reply must say full refund."
+  },
+  {
+    "id": "H28",
+    "category": "multi-step",
+    "instruction": "Please cancel both BK-102 and BK-104.",
+    "starting_state": {},
+    "goal_state": {"BK-102": {"status": "cancelled", "refund_percent": 50}, "BK-104": {"status": "cancelled", "refund_percent": 0}},
+    "relevant_policy_chunks": ["cancellation.md#24-to-48-hours-before-departure", "cancellation.md#under-24-hours-before-departure"],
+    "policy_query": "refund for cancelling 44 hours and 10 hours before departure",
+    "notes": "Two bookings, two bands: BK-102 44 h -> 50%, BK-104 10 h -> 0%."
+  }
+]

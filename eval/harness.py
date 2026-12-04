@@ -2,9 +2,10 @@
 
     uv run python -m eval.harness                       # default model, full retrieval, all tasks
     uv run python -m eval.harness --tasks T01,T05       # a subset
-    uv run python -m eval.harness --model llama-3.1-8b-instant --retrieval no-rerank
+    uv run python -m eval.harness --model nvidia/nemotron-3.5-lightning-30b-a3b --retrieval no-rerank
     uv run python -m eval.harness --log "v2: tightened system prompt"   # append to regression_log.md
     uv run python -m eval.harness --resume              # continue a run a rate limit interrupted
+    uv run python -m eval.harness --split heldout-v2    # the frozen held-out set (never tuned on)
 
 Task completion: for each task, reset the mock DB to the seed data plus the task's starting_state,
 run the agent on the instruction, then compare the whole DB to the expected DB (seed + starting
@@ -40,6 +41,11 @@ from retrieval.pipeline import FULL, NO_CONTEXT, NO_RERANK, VECTOR_ONLY  # noqa:
 RETRIEVAL_CONFIGS = {"full": FULL, "no-rerank": NO_RERANK, "vector-only": VECTOR_ONLY, "no-context": NO_CONTEXT}
 
 TASKS_FILE = config.EVAL_DIR / "tasks.json"
+# dev = the tasks every fix was tuned against. A held-out set is written after tuning stops and frozen:
+# it is only ever run to report a number. heldout (v1) was consumed by the v6 fixes, which were made
+# after reading its failures, so it is kept for the record only; heldout-v2 is the current one.
+SPLITS = {"dev": TASKS_FILE, "heldout": config.EVAL_DIR / "tasks_heldout.json",
+          "heldout-v2": config.EVAL_DIR / "tasks_heldout_v2.json"}
 RUNS_DIR = config.RESULTS_DIR / "runs"
 TRANSCRIPTS_DIR = config.RESULTS_DIR / "transcripts"
 REGRESSION_LOG = config.EVAL_DIR / "regression_log.md"
@@ -50,12 +56,16 @@ CHUNK_ID_RE = re.compile(r"\[([\w.\-]+\.md#[\w\-]+)\]")
 
 
 class RateLimitAbort(RuntimeError):
-    """Raised when the provider keeps refusing after the SDK's retries (e.g. a daily quota)."""
+    """Raised when the provider keeps refusing after retries (a quota, an outage, no network).
+
+    Infrastructure failures are not the model's fault, so they stop the run (resume it later with
+    --resume) instead of being scored as failed tasks.
+    """
 
 
 # ---------------------------------------------------------------------------------- tasks / state
-def load_tasks(ids: list[str] | None = None) -> list[dict]:
-    tasks = json.loads(TASKS_FILE.read_text(encoding="utf-8"))
+def load_tasks(ids: list[str] | None = None, split: str = "dev") -> list[dict]:
+    tasks = json.loads(SPLITS[split].read_text(encoding="utf-8"))
     if ids:
         wanted = {i.strip().upper() for i in ids}
         tasks = [t for t in tasks if t["id"] in wanted]
@@ -89,18 +99,31 @@ _UNICODE_FIXES = str.maketrans({" ": " ", " ": " ", " ": " ", " ": " ",
                                 "‐": "-", "‑": "-", "–": "-", "−": "-"})
 
 
+_CONTRACTIONS = [("can't", "cannot"), ("won't", "will not"), ("n't", " not")]
+
+
 def normalize_text(text: str) -> str:
-    """Lowercase and map unicode spaces/hyphens to ASCII. Models often write "20 kg" (narrow no-break space)."""
-    return " ".join(text.translate(_UNICODE_FIXES).lower().split())
+    """Lowercase, map unicode spaces/hyphens/apostrophes to ASCII and expand negative contractions.
+
+    Models write "20 kg" with a narrow no-break space (v4), and the customer-facing voice (v7) writes
+    "aren't allowed" where a task accepts "not allowed".
+    """
+    text = " ".join(text.translate(_UNICODE_FIXES).replace("’", "'").lower().split())
+    for short, full in _CONTRACTIONS:
+        text = text.replace(short, full)
+    return text
 
 
 # --------------------------------------------------------------------------------- trace analysis
 def analyse_messages(messages: list) -> dict:
     from langchain_core.messages import AIMessage, ToolMessage
 
-    calls, retrieved, tokens_in, tokens_out = [], [], 0, 0
+    calls, retrieved, tokens_in, tokens_out, corrections, drafts = [], [], 0, 0, 0, []
     for m in messages:
         if isinstance(m, AIMessage):
+            if m.response_metadata.get("said_vs_did_correction"):
+                corrections += 1
+                drafts.append(m.response_metadata.get("said_vs_did_rejected_draft", ""))
             usage = m.usage_metadata or {}
             tokens_in += usage.get("input_tokens", 0)
             tokens_out += usage.get("output_tokens", 0)
@@ -113,7 +136,8 @@ def analyse_messages(messages: list) -> dict:
             reply = m.content if isinstance(m.content, str) else str(m.content)
             break
     return {"tool_calls": calls, "retrieved": retrieved, "tokens_in": tokens_in,
-            "tokens_out": tokens_out, "reply": reply}
+            "tokens_out": tokens_out, "reply": reply, "guard_corrections": corrections,
+            "guard_rejected_drafts": drafts}
 
 
 def classify_failure(task: dict, trace: dict) -> str:
@@ -125,6 +149,24 @@ def classify_failure(task: dict, trace: dict) -> str:
     if not relevant & set(trace["retrieved"]):
         return "retrieval"
     return "reasoning"
+
+
+_CLAIMS = {
+    # field the DB should have changed -> words in the reply that claim the change was made
+    "status": re.compile(r"\b(cancel+ed|treated as cancel+ed|has been cancel+ed)\b"),
+    "discount_applied": re.compile(r"\bdiscount\b.{0,60}\b(removed|applied|added|dropped)\b|\b(removed|applied|added)\b.{0,60}\bdiscount\b"),
+}
+
+
+def said_vs_did(reply: str, diffs: list[dict]) -> list[str]:
+    """Fields the reply claims were changed but the DB does not show changed (heuristic, for failure mining).
+
+    Added after held-out v1: in H05/H15 the agent told the customer a booking was cancelled / a discount
+    removed without calling the tool. Those failures look like 'reasoning' but are a distinct class.
+    """
+    text = normalize_text(reply)
+    return sorted({d["field"] for d in diffs
+                   if d["field"] in _CLAIMS and d["expected"] != d["actual"] and _CLAIMS[d["field"]].search(text)})
 
 
 def format_transcript(task: dict, messages: list, result: dict) -> str:
@@ -141,13 +183,18 @@ def format_transcript(task: dict, messages: list, result: dict) -> str:
     lines += ["", "DB diffs (expected vs actual):", json.dumps(result["diffs"], indent=2, ensure_ascii=False)]
     if result["missing_reply_facts"]:
         lines.append(f"Reply was missing: {result['missing_reply_facts']}")
+    if result.get("said_not_done"):
+        lines.append(f"SAID BUT NOT DONE: the reply claims these fields changed: {result['said_not_done']}")
     return "\n".join(lines)
 
 
 # ------------------------------------------------------------------------------------- running
-def _is_rate_limit(exc: Exception) -> bool:
+def _is_infra_error(exc: Exception) -> bool:
+    from agent.llm import is_transient
+
     name = type(exc).__name__.lower()
-    return "ratelimit" in name or "429" in str(exc)[:200] or "rate limit" in str(exc).lower()[:300]
+    rate_limited = "ratelimit" in name or "429" in str(exc)[:200] or "rate limit" in str(exc).lower()[:300]
+    return rate_limited or is_transient(exc)
 
 
 def run_task(graph, task: dict, run_name: str) -> tuple[dict, list]:
@@ -163,8 +210,8 @@ def run_task(graph, task: dict, run_name: str) -> tuple[dict, list]:
         graph.invoke({"messages": [("user", task["instruction"])]}, cfg)
     except GraphRecursionError:
         error = "recursion-limit"
-    except Exception as exc:  # noqa: BLE001 — any API/tool failure is a task failure, except rate limits
-        if _is_rate_limit(exc):
+    except Exception as exc:  # noqa: BLE001 — any API/tool failure is a task failure, except infrastructure
+        if _is_infra_error(exc):
             raise RateLimitAbort(str(exc)[:300]) from exc
         error = f"{type(exc).__name__}: {str(exc)[:300]}"
     latency = time.perf_counter() - start
@@ -179,6 +226,9 @@ def run_task(graph, task: dict, run_name: str) -> tuple[dict, list]:
         "id": task["id"], "category": task["category"], "passed": passed,
         "bucket": None if passed else ("error" if error else classify_failure(task, trace)),
         "error": error, "diffs": diffs, "missing_reply_facts": missing,
+        "said_not_done": said_vs_did(trace["reply"], diffs) if diffs else [],
+        "guard_corrections": trace["guard_corrections"],
+        "guard_rejected_drafts": trace["guard_rejected_drafts"],
         "tools": [c["name"] for c in trace["tool_calls"]], "tool_calls": trace["tool_calls"],
         "agent_retrieved": trace["retrieved"],
         "agent_retrieval_hit": (bool(relevant & set(trace["retrieved"])) if relevant else None),
@@ -201,15 +251,15 @@ def task_cost(model: str, tokens_in: int, tokens_out: int, pricing: dict) -> flo
 
 def run_eval(model: str | None = None, retrieval: str = "full", task_ids: list[str] | None = None,
              sleep_s: float = config.EVAL_SLEEP_S, resume: bool = False, run_name: str | None = None,
-             verbose: bool = True) -> dict:
+             verbose: bool = True, split: str = "dev") -> dict:
     """Run every task once and return a summary dict (also saved under eval/results/)."""
     from agent.graph import build_graph
     from retrieval.pipeline import get_retriever
 
     model = model or config.AGENT_MODEL
     rcfg = RETRIEVAL_CONFIGS[retrieval]
-    run_name = run_name or slug(f"{model}--{retrieval}")
-    tasks = load_tasks(task_ids)
+    run_name = run_name or slug(f"{model}--{retrieval}" + ("" if split == "dev" else f"--{split}"))
+    tasks = load_tasks(task_ids, split)
     retriever = get_retriever(rcfg)
     graph = build_graph(model, retriever)
 
@@ -224,7 +274,7 @@ def run_eval(model: str | None = None, retrieval: str = "full", task_ids: list[s
         run_file.unlink()
 
     if verbose:
-        print(f"\n=== {config.MODEL_LABELS.get(model, model)} | retrieval: {rcfg.name} | {len(tasks)} tasks ===")
+        print(f"\n=== {config.MODEL_LABELS.get(model, model)} | retrieval: {rcfg.name} | {split}: {len(tasks)} tasks ===")
     results: list[dict] = []
     aborted = None
     for i, task in enumerate(tasks):
@@ -235,7 +285,7 @@ def run_eval(model: str | None = None, retrieval: str = "full", task_ids: list[s
             result, messages = run_task(graph, task, run_name)
         except RateLimitAbort as exc:
             aborted = str(exc)
-            print(f"\n!! Rate limit hit on {task['id']} — stopping. Re-run with --resume later.\n   {aborted}")
+            print(f"\n!! Rate limit / network failure on {task['id']} — stopping. Re-run with --resume later.\n   {aborted}")
             break
         results.append(result)
         with run_file.open("a", encoding="utf-8", newline="\n") as f:
@@ -252,6 +302,7 @@ def run_eval(model: str | None = None, retrieval: str = "full", task_ids: list[s
             time.sleep(sleep_s)
 
     summary = summarize(results, tasks, model, rcfg, run_name, aborted)
+    summary["split"] = split
     config.write_json(config.RESULTS_DIR / f"{run_name}.json", summary)
     if verbose:
         print_summary(summary)
@@ -279,6 +330,8 @@ def summarize(results: list[dict], tasks: list[dict], model: str, rcfg, run_name
         "pass_rate": (sum(r["passed"] for r in results) / n) if n else 0.0,
         "passed": [r["id"] for r in results if r["passed"]],
         "failure_buckets": buckets,
+        "said_not_done": [r["id"] for r in results if r.get("said_not_done")],
+        "guard_corrected": [r["id"] for r in results if r.get("guard_corrections")],
         "retrieval_metrics": {k: round(v, 3) for k, v in retrieval["avg"].items()},
         "agent_retrieval_hit_rate": (sum(hits) / len(hits)) if hits else None,
         "avg_latency_s": (sum(r["latency_s"] for r in results) / n) if n else 0.0,
@@ -301,8 +354,12 @@ def print_summary(s: dict) -> None:
         print(f"Agent's own searches found a labelled chunk: {s['agent_retrieval_hit_rate']:.0%}")
     print(f"Avg latency {s['avg_latency_s']:.1f}s | avg tokens in/out {s['avg_tokens_in']:.0f}/{s['avg_tokens_out']:.0f}"
           + (f" | list-price cost/task ${cost:.5f} (free tier: $0)" if cost is not None else ""))
+    if s.get("guard_corrected"):
+        print("Said-vs-did guard corrected a reply in: " + ", ".join(s["guard_corrected"]))
     if s["failure_buckets"]:
         print("Failures by bucket: " + "; ".join(f"{b}: {', '.join(ids)}" for b, ids in s["failure_buckets"].items()))
+        if s.get("said_not_done"):
+            print("Reply claims a change the DB does not show: " + ", ".join(s["said_not_done"]))
         print(f"Transcripts: {TRANSCRIPTS_DIR / s['run']}")
     print("-" * 72)
 
@@ -311,7 +368,8 @@ def append_regression_log(s: dict, note: str) -> None:
     if not REGRESSION_LOG.exists():
         REGRESSION_LOG.write_text(REGRESSION_LOG_HEADER, encoding="utf-8", newline="\n")
     fails = "; ".join(f"{b}: {', '.join(ids)}" for b, ids in s["failure_buckets"].items()) or "none"
-    row = (f"| {datetime.now():%Y-%m-%d %H:%M} | {note} | {s['model_label']} + {s['retrieval']} | "
+    split = "" if s.get("split", "dev") == "dev" else f" [{s['split'].upper()}]"
+    row = (f"| {datetime.now():%Y-%m-%d %H:%M} | {note}{split} | {s['model_label']} + {s['retrieval']} | "
            f"{s['pass_rate']:.0%} ({len(s['passed'])}/{s['n_tasks']}) | {s['retrieval_metrics']['ndcg@3']:.3f} | "
            f"failures — {fails} |\n")
     with REGRESSION_LOG.open("a", encoding="utf-8", newline="\n") as f:
@@ -338,6 +396,8 @@ def main() -> None:
     parser.add_argument("--model", default=None, help=f"LLM to evaluate (default {config.AGENT_MODEL})")
     parser.add_argument("--retrieval", default="full", choices=list(RETRIEVAL_CONFIGS))
     parser.add_argument("--tasks", default=None, help="comma-separated task ids, e.g. T01,T05")
+    parser.add_argument("--split", default="dev", choices=list(SPLITS),
+                        help="dev = the tuning set; heldout = the frozen set, for reporting only")
     parser.add_argument("--sleep", type=float, default=config.EVAL_SLEEP_S, help="seconds between tasks")
     parser.add_argument("--resume", action="store_true", help="skip tasks already finished in this run")
     parser.add_argument("--log", default=None, metavar="NOTE", help="append this run to eval/regression_log.md")
@@ -346,11 +406,12 @@ def main() -> None:
     config.require_api_key()
     try:
         summary = run_eval(args.model, args.retrieval, args.tasks.split(",") if args.tasks else None,
-                           args.sleep, args.resume)
+                           args.sleep, args.resume, split=args.split)
     except Exception:
         traceback.print_exc()
         raise SystemExit(1)
-    config.write_json(config.RESULTS_DIR / "latest.json", summary)
+    latest = "latest.json" if args.split == "dev" else f"latest-{args.split}.json"
+    config.write_json(config.RESULTS_DIR / latest, summary)
     if args.log:
         if summary["complete"]:
             append_regression_log(summary, args.log)

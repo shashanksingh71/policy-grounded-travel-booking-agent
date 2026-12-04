@@ -1,0 +1,27 @@
+# Visual theme for the Streamlit app: warm neutral surfaces, one teal accent, Geist type.
+[client]
+toolbarMode = "minimal"          # no "Deploy" button or developer menu for visitors
+showSidebarNavigation = false    # pages are in the top bar
+
+[server]
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0E6B5E"
+backgroundColor = "#F7F5F1"
+secondaryBackgroundColor = "#EEEAE3"
+textColor = "#1D2422"
+linkColor = "#0E6B5E"
+borderColor = "#E2DDD4"
+dataframeBorderColor = "#E2DDD4"
+showWidgetBorder = true
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+baseRadius = "0.7rem"
+buttonRadius = "full"

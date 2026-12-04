@@ -122,5 +122,60 @@ def test_required_reply_facts():
 
 
 def test_reply_matching_ignores_unicode_spaces():
-    # regression test: gpt-oss wrote "20 kg" and the v3 harness wrongly failed T14
+    # regression test: a model wrote "20 kg" with a narrow no-break space and the v3 harness wrongly failed T14
     assert harness.missing_reply_facts("up to 20 kg and ₹100 per kg", [["20 kg"], ["100"]]) == []
+
+
+def test_network_failure_stops_the_run_instead_of_failing_the_task(monkeypatch):
+    # regression test: a DNS outage mid-sweep was scored as 23 "error" failures for Nemotron 3 Ultra.
+    # requests' ConnectionError is not a builtin ConnectionError, so it used to slip past the check.
+    import requests
+
+    class OfflineModel(ScriptedModel):
+        def _generate(self, *a, **kw):
+            raise requests.exceptions.ConnectionError("Failed to resolve 'integrate.api.nvidia.com'")
+
+    monkeypatch.setattr(graph_mod, "get_chat_model", lambda name=None: OfflineModel(script=[]))
+    monkeypatch.setattr(graph_mod, "bind_tools", lambda model, tools: model)
+    monkeypatch.setattr("agent.llm.time.sleep", lambda s: None)  # skip the retry backoff
+    g = graph_mod.build_graph("fake", FakeRetriever(["discounts.md#group-discount"]))
+    with pytest.raises(harness.RateLimitAbort):
+        harness.run_task(g, T02, "test")
+
+
+def test_said_vs_did_flags_announced_but_unexecuted_actions():
+    # replies from held-out v1 (Nemotron 3.5 Super): the DB was never changed
+    h05 = "your booking is treated as cancelled under the no-show rule, and no refund is payable."
+    h15 = "Your trip is now on 28 December. Note: the existing 10% group discount is removed for peak dates."
+    status_diff = [{"booking": "BK-203", "field": "status", "expected": "cancelled", "actual": "confirmed"}]
+    disc_diff = [{"booking": "BK-210", "field": "discount_applied", "expected": 0, "actual": 10}]
+    assert harness.said_vs_did(h05, status_diff) == ["status"]
+    assert harness.said_vs_did(h15, disc_diff) == ["discount_applied"]
+    # an honest refusal is not a said-vs-did failure
+    assert harness.said_vs_did("I can't apply a discount for these dates.", disc_diff) == []
+
+
+def test_guard_makes_the_agent_do_what_it_claimed(monkeypatch):
+    # The model first claims a cancellation without calling the tool (the v7a failure). The said-vs-did
+    # guard in the graph sends it back once; the model then calls cancel_booking and the task passes.
+    t01 = next(t for t in harness.load_tasks() if t["id"] == "T01")
+    g = make_graph(monkeypatch, [
+        ("get_booking", {"booking_id": "BK-101"}),
+        "I've cancelled BK-101. Since it leaves in under 24 hours there's no refund.",  # unbacked claim
+        ("cancel_booking", {"booking_id": "BK-101", "refund_percent": 0}),             # after the correction
+        "I've cancelled BK-101. Since it leaves in under 24 hours there's no refund.",
+    ], retrieved=("cancellation.md#under-24-hours-before-departure",))
+    result, messages = harness.run_task(g, t01, "test")
+    assert result["passed"], result
+    assert result["tools"] == ["get_booking", "cancel_booking"]
+    assert not any("Automatic check" in str(m.content) for m in messages)  # the correction is never stored
+    assert result["guard_corrections"] == 1
+    assert result["guard_rejected_drafts"] == ["I've cancelled BK-101. Since it leaves in under 24 hours there's no refund."]
+
+
+def test_reply_matching_expands_contractions():
+    # regression test: the v7 voice wrote "firecrackers aren't allowed" and the grader failed V17
+    allowed = [["not allowed", "not permitted", "cannot", "can't", "prohibited"]]
+    assert harness.missing_reply_facts("No, firecrackers aren’t allowed on our vehicles.", allowed) == []
+    assert harness.missing_reply_facts("Sorry, you can't bring them.", allowed) == []
+    assert harness.missing_reply_facts("Yes, they are allowed.", allowed) == allowed

@@ -1,42 +1,42 @@
 [
   {
     "config": "plain + vector-only",
-    "precision@3": 0.353,
-    "recall@3": 0.853,
-    "mrr": 0.809,
-    "ndcg@3": 0.795,
-    "n": 17
+    "precision@3": 0.365,
+    "recall@3": 0.841,
+    "mrr": 0.734,
+    "ndcg@3": 0.735,
+    "n": 21
   },
   {
     "config": "contextual + vector-only",
-    "precision@3": 0.412,
-    "recall@3": 1.0,
-    "mrr": 0.814,
-    "ndcg@3": 0.866,
-    "n": 17
+    "precision@3": 0.381,
+    "recall@3": 0.921,
+    "mrr": 0.79,
+    "ndcg@3": 0.81,
+    "n": 21
   },
   {
     "config": "contextual + hybrid",
-    "precision@3": 0.412,
-    "recall@3": 1.0,
-    "mrr": 0.912,
-    "ndcg@3": 0.93,
-    "n": 17
+    "precision@3": 0.413,
+    "recall@3": 0.968,
+    "mrr": 0.881,
+    "ndcg@3": 0.895,
+    "n": 21
   },
   {
     "config": "plain + hybrid + rerank",
-    "precision@3": 0.373,
-    "recall@3": 0.941,
-    "mrr": 0.971,
-    "ndcg@3": 0.933,
-    "n": 17
+    "precision@3": 0.365,
+    "recall@3": 0.897,
+    "mrr": 0.897,
+    "ndcg@3": 0.859,
+    "n": 21
   },
   {
     "config": "contextual + hybrid + rerank",
-    "precision@3": 0.392,
-    "recall@3": 0.971,
-    "mrr": 1.0,
-    "ndcg@3": 0.977,
-    "n": 17
+    "precision@3": 0.381,
+    "recall@3": 0.921,
+    "mrr": 0.976,
+    "ndcg@3": 0.93,
+    "n": 21
   }
 ]

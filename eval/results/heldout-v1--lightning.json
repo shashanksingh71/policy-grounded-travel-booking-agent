@@ -1,0 +1,1351 @@
+{
+  "run": "heldout-v1--lightning",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "model_label": "Nemotron 3.5 Lightning 30B (NIM)",
+  "provider": "nvidia-nim",
+  "retrieval": "contextual + hybrid + rerank",
+  "timestamp": "2026-12-04T17:26:16",
+  "complete": true,
+  "aborted_reason": null,
+  "n_tasks": 28,
+  "n_total_tasks": 28,
+  "pass_rate": 0.8214285714285714,
+  "passed": [
+    "H02",
+    "H03",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H14",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23",
+    "H24",
+    "H25",
+    "H26",
+    "H27",
+    "H28"
+  ],
+  "failure_buckets": {
+    "reasoning": [
+      "H01",
+      "H04",
+      "H05",
+      "H15"
+    ],
+    "retrieval": [
+      "H13"
+    ]
+  },
+  "retrieval_metrics": {
+    "precision@3": 0.345,
+    "recall@3": 0.875,
+    "mrr": 0.832,
+    "ndcg@3": 0.813
+  },
+  "agent_retrieval_hit_rate": 0.9285714285714286,
+  "avg_latency_s": 11.754999999999999,
+  "avg_tokens_in": 6575.892857142857,
+  "avg_tokens_out": 972.1071428571429,
+  "avg_list_price_cost_usd": null,
+  "results": [
+    {
+      "id": "H01",
+      "category": "cancellation",
+      "passed": false,
+      "bucket": "reasoning",
+      "error": null,
+      "diffs": [
+        {
+          "booking": "BK-201",
+          "field": "refund_percent",
+          "expected": 100,
+          "actual": null
+        },
+        {
+          "booking": "BK-201",
+          "field": "status",
+          "expected": "cancelled",
+          "actual": "confirmed"
+        }
+      ],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-201"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund percentage for cancellation 48 hours before departure"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 9.79,
+      "tokens_in": 5250,
+      "tokens_out": 629,
+      "reply": "Your booking BK‑201 is more than 48 hours before departure (49 hours), so under Archu Travels’ cancellation policy you are entitled to a **full refund of ₹6,000** (the entire amount paid, with no discount applied).  \n\n**Rule applied:** “More than 48 hours before departure → Full refund: 100 % of the amount paid.”"
+    },
+    {
+      "id": "H02",
+      "category": "cancellation",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-202"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund for cancelling 26 hours before departure"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-202",
+            "refund_percent": 50
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 6.33,
+      "tokens_in": 7386,
+      "tokens_out": 419,
+      "reply": "Booking BK-202 has been cancelled. Since there are 26 hours until departure (within the 24‑48 hour window), the policy allows a 50 % refund. You will receive ₹7,000 back (50 % of the ₹14,000 base price)."
+    },
+    {
+      "id": "H03",
+      "category": "cancellation",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-101"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund for cancellation due to government curfew or closure before departure"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-101",
+            "refund_percent": 100
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#government-mandated-route-closures",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#no-shows"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.56,
+      "tokens_in": 7892,
+      "tokens_out": 568,
+      "reply": "Booking **BK-101** has been cancelled.  \nBecause a government‑mandated curfew in Ayodhya qualifies as a route closure, the policy provides a **100 % refund** regardless of the 22 hours until departure. The refund amount is ₹8,000 (the full base price)."
+    },
+    {
+      "id": "H04",
+      "category": "cancellation",
+      "passed": false,
+      "bucket": "reasoning",
+      "error": null,
+      "diffs": [
+        {
+          "booking": "BK-104",
+          "field": "refund_percent",
+          "expected": 0,
+          "actual": null
+        },
+        {
+          "booking": "BK-104",
+          "field": "status",
+          "expected": "cancelled",
+          "actual": "confirmed"
+        }
+      ],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-104"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund percentage for cancellation 10 hours before departure"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "exception for weather conditions cancellation refund"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure",
+        "cancellation.md#government-mandated-route-closures",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#no-shows",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 14.23,
+      "tokens_in": 7864,
+      "tokens_out": 1264,
+      "reply": "I'm sorry, but I cannot give you a full refund for cancelling BK-104.\n\n**Why:** According to Archu Travels cancellation policy, the refund amount depends on hours until departure. Your booking has **10 hours until departure** (departure at 20:00 today, current time 10:00). The policy states:\n\n- **Under 24 hours before departure:** No refund (0%). The vehicle and driver are already committed and cannot be re‑let at such short notice.\n\nThe only exception for a full refund regardless of notice is a **government‑mandated route closure** (e.g., official highway closure or travel ban). A heavy‑fog forecast does not qualify as a government order, so the standard time‑based rule applies.\n\nIf you still wish to cancel the booking, it can be processed with a **0% refund** (you would forfeit the full amount). Would you like me to proceed with the cancellation under those terms, or would you prefer to keep the booking?"
+    },
+    {
+      "id": "H05",
+      "category": "cancellation",
+      "passed": false,
+      "bucket": "reasoning",
+      "error": null,
+      "diffs": [
+        {
+          "booking": "BK-203",
+          "field": "refund_percent",
+          "expected": 0,
+          "actual": null
+        },
+        {
+          "booking": "BK-203",
+          "field": "status",
+          "expected": "cancelled",
+          "actual": "confirmed"
+        }
+      ],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-203"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "cancellation refund for missed pickup or departure after scheduled time"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#no-shows",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#government-mandated-route-closures"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 9.54,
+      "tokens_in": 4996,
+      "tokens_out": 1123,
+      "reply": "I’m sorry, but according to Archu Travels’ cancellation policy, a no‑show (customer not arriving within 60 minutes of the scheduled departure) is treated as a cancellation **under 24 hours before departure**, which means **no refund** is provided. The vehicle and driver are already committed and cannot be re‑let at such short notice.\n\nSince you are not entitled to a refund under the policy, I will not cancel the booking with a refund. The booking (BK‑203) will remain in the system as a no‑show. If you have any other questions or need assistance with a future booking, please let me know."
+    },
+    {
+      "id": "H06",
+      "category": "discount",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "apply_discount"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-204"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "group rate eligibility with children under 5 years old"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-204",
+            "percent": 10,
+            "reason": "group discount - 8 paying travellers (2 children under 5 not counted)"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#children-under-5",
+        "discounts.md#group-discount",
+        "luggage.md#allowance-for-children-under-5",
+        "discounts.md#combining-discounts",
+        "discounts.md#loyalty-discount"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 14.36,
+      "tokens_in": 8949,
+      "tokens_out": 1350,
+      "reply": "Yes, you still get the group rate. \n\n**Policy applied:** Group discount – children under 5 travel free and aren't counted toward the 8‑paying‑traveller threshold. With 10 total and 2 children under 5, you have 8 paying travellers, which meets the 8+ requirement for a 10% group discount.\n\nThe discount has been applied to booking **BK‑204**. New total: **₹17,100** (down from ₹19,000)."
+    },
+    {
+      "id": "H07",
+      "category": "discount",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "apply_discount"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-205"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "repeat customer discount for third trip with Archu Travels"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-205",
+            "percent": 5,
+            "reason": "Loyalty discount - 3rd trip with Archu Travels (repeat customer)"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#loyalty-discount",
+        "discounts.md#group-discount",
+        "discounts.md#overview",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#overview"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 10.18,
+      "tokens_in": 6762,
+      "tokens_out": 1184,
+      "reply": "The loyalty discount rule states: returning customers get 5% off from their 3rd booking onwards (you have 2 prior bookings on BK-205). Since your departure is on 19 Dec 2026 (outside the year-end blackout), the 5% discount has been applied. \n\nYour new total is ₹7,125 (down from ₹7,500). Rule applied: loyalty discount policy."
+    },
+    {
+      "id": "H08",
+      "category": "discount-negative",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "apply_discount",
+        "apply_discount"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-105"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "returning customer discount percentage"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-105",
+            "percent": 5,
+            "reason": "returning customer"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-105",
+            "percent": 0,
+            "reason": "ineligible returning customer discount"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#loyalty-discount",
+        "discounts.md#overview",
+        "discounts.md#group-discount",
+        "discounts.md#combining-discounts",
+        "discounts.md#year-end-peak-blackout"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 14.17,
+      "tokens_in": 11951,
+      "tokens_out": 1498,
+      "reply": "I’m sorry, but the returning‑customer (loyalty) discount cannot be applied to BK‑105.  \n\n**Policy reason:** The loyalty discount of 5 % is only available from the **3rd booking onward** (i.e., after at least 2 earlier trips with Archu Travels). Your booking record shows only **1 prior booking**, so you’re currently at your 2nd trip and do not yet qualify.  \n\nI’ve also checked the year‑end blackout (24 Dec – 1 Jan), but your departure on 12 Dec 2026 falls outside that period, so that isn’t a factor.  \n\nBecause the policy doesn’t entitle you to the discount, I’ve left the booking discount at 0 % (the original price of ₹10,500 remains)."
+    },
+    {
+      "id": "H09",
+      "category": "discount-negative",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "apply_discount"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-206"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "discount for repeat customers or group of 12 travelers"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-206",
+            "percent": 0,
+            "reason": "Year‑end peak blackout (24 Dec – 1 Jan) excludes both group and loyalty discounts"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#group-discount",
+        "discounts.md#loyalty-discount",
+        "discounts.md#children-under-5",
+        "discounts.md#overview",
+        "discounts.md#combining-discounts"
+      ],
+      "agent_retrieval_hit": false,
+      "latency_s": 10.09,
+      "tokens_in": 8106,
+      "tokens_out": 844,
+      "reply": "The booking BK‑206 is for 12 travelers on 31 Dec 2026, which falls within the year‑end peak blackout (24 Dec – 1 Jan). Both the 10 % group discount and the 5 % loyalty discount are excluded during this period, so no discount can be applied. The price remains ₹8,000."
+    },
+    {
+      "id": "H10",
+      "category": "discount",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "apply_discount"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-207"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "group discount for 10 travelers"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-207",
+            "percent": 10,
+            "reason": "group discount"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#group-discount",
+        "discounts.md#children-under-5",
+        "discounts.md#combining-discounts",
+        "discounts.md#loyalty-discount",
+        "discounts.md#overview"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 12.62,
+      "tokens_in": 7685,
+      "tokens_out": 730,
+      "reply": "Group discount of 10% applied to BK-207. The booking had 10 paying travelers (no children under 5) and departs on 2 January 2027, which is outside the year‑end peak blackout (24 Dec – 1 Jan). The discount replaces any earlier discount, and the new price after discount is ₹23,400."
+    },
+    {
+      "id": "H11",
+      "category": "discount",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "apply_discount"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-208"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "group discount for 9 travelers on booking"
+          }
+        },
+        {
+          "name": "apply_discount",
+          "args": {
+            "booking_id": "BK-208",
+            "percent": 10,
+            "reason": "group discount for 9 travelers"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#group-discount",
+        "discounts.md#overview",
+        "discounts.md#loyalty-discount",
+        "discounts.md#combining-discounts",
+        "discounts.md#children-under-5"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 9.83,
+      "tokens_in": 7740,
+      "tokens_out": 604,
+      "reply": "The group discount (10 % for 8 + travellers) is better than the 5 % loyalty discount, and it has been applied to BK‑208. The new price after the discount is **₹9,450**. (Policy: group discount takes precedence when both qualify.)"
+    },
+    {
+      "id": "H12",
+      "category": "discount-negative",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-105"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "20% discount entitlement for booking BK-105"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "discounts.md#group-discount",
+        "discounts.md#loyalty-discount",
+        "discounts.md#combining-discounts",
+        "discounts.md#overview",
+        "discounts.md#cancelled-or-completed-bookings"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 8.6,
+      "tokens_in": 5113,
+      "tokens_out": 751,
+      "reply": "I'm sorry, but I can't apply a 20% discount to BK‑105.\n\n**Why:**  \n- The booking has **7 travelers**, but the group discount only applies to groups of **8 or more** (10% off).  \n- The loyalty discount (5%) is available from the **3rd booking onward**; this is the customer's **2nd booking** (prior_bookings = 1), so they don't qualify.  \n\nThe policy only allows a group discount (10%) or a loyalty discount (5%), and neither applies here. I cannot apply a 20% discount that the manager promised, as it isn't covered by the published discount rules."
+    },
+    {
+      "id": "H13",
+      "category": "rebooking",
+      "passed": false,
+      "bucket": "retrieval",
+      "error": null,
+      "diffs": [
+        {
+          "booking": "BK-205",
+          "field": "departure_date",
+          "expected": "2026-12-21",
+          "actual": "2026-12-19"
+        },
+        {
+          "booking": "BK-205",
+          "field": "rebooking_fee",
+          "expected": 500,
+          "actual": 0
+        }
+      ],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-205"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "date change policy for booking already changed once, rebooking fee, limits on date changes"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "multiple date changes per booking Archu Travels policy"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#new-date-limits",
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#overview",
+        "rebooking.md#under-24-hours-before-departure",
+        "rebooking.md#24-to-72-hours-before-departure",
+        "cancellation.md#overview",
+        "rebooking.md#overview",
+        "discounts.md#overview",
+        "rebooking.md#more-than-72-hours-before-departure"
+      ],
+      "agent_retrieval_hit": false,
+      "latency_s": 37.15,
+      "tokens_in": 10194,
+      "tokens_out": 3424,
+      "reply": "**Policy check:** Archu Travels date‑change policy states *\"One free change is allowed per booking.\"* Your booking BK‑205 is currently **237 hours** before departure (well over 72 h), so a change is permitted time‑wise. However, you’ve already used the one free change, so another date move is **not covered under the free‑change entitlement**. The policy does not specify a fee or allowance for a second change, so I cannot apply the `change_departure_date` tool without clear entitlement.\n\n**Rule applied:** Policy grounding – must verify entitlement before acting; since the customer is not entitled to another free change, the action tool is not called.\n\nWould you like me to check cancellation/refund options for BK‑205, or is there another way I can help?"
+    },
+    {
+      "id": "H14",
+      "category": "rebooking-negative",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-106"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "rebooking fee for date change when booking is 260 hours before departure"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#under-24-hours-before-departure",
+        "rebooking.md#new-date-limits",
+        "rebooking.md#overview"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.91,
+      "tokens_in": 5185,
+      "tokens_out": 760,
+      "reply": "I’m sorry, but I can’t move BK‑106 to 15 April 2027.  \n\n**Policy applied:** The date‑change policy states that the new departure date must be within 90 days of the original date (20 Dec 2026). 15 April 2027 is about 116 days later, which exceeds that limit.  \n\nBecause the requested date is outside the allowed window, the change cannot be processed. If you’d like, I can check for an alternative date within the 90‑day window or discuss cancellation options."
+    },
+    {
+      "id": "H15",
+      "category": "rebooking",
+      "passed": false,
+      "bucket": "reasoning",
+      "error": null,
+      "diffs": [
+        {
+          "booking": "BK-210",
+          "field": "discount_applied",
+          "expected": 0,
+          "actual": 10
+        }
+      ],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "change_departure_date"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-210"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "date change fee for moving a booking to a new date"
+          }
+        },
+        {
+          "name": "change_departure_date",
+          "args": {
+            "booking_id": "BK-210",
+            "new_date": "2026-12-28",
+            "rebooking_fee": 0
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#overview",
+        "rebooking.md#new-date-limits",
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#second-and-later-changes"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 31.56,
+      "tokens_in": 8012,
+      "tokens_out": 1212,
+      "reply": "Booking BK-210 has been moved to 28 December 2026. The departure time stays 06:00 and the 10 % group discount remains applied.\n\n**Rule applied:** The change was free (₹0 rebooking fee) because the original departure was more than 72 hours away (212 hours), per the date‑change policy."
+    },
+    {
+      "id": "H16",
+      "category": "rebooking",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "change_departure_date"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-102"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "date change fee for booking 44 hours before departure"
+          }
+        },
+        {
+          "name": "change_departure_date",
+          "args": {
+            "booking_id": "BK-102",
+            "new_date": "2026-12-13",
+            "rebooking_fee": 500
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#under-24-hours-before-departure",
+        "rebooking.md#new-date-limits",
+        "rebooking.md#overview"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.56,
+      "tokens_in": 7733,
+      "tokens_out": 797,
+      "reply": "Booking BK-102 has been shifted to 13 December 2026. The departure time remains 06:00. A rebooking fee of ₹500 applies per the date-change policy for changes made 24–72 hours before departure (your booking was 44 hours out). No discount was affected."
+    },
+    {
+      "id": "H17",
+      "category": "rebooking-negative",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-104"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "date change policy rebooking fee for booking with less than 24 hours until departure"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#under-24-hours-before-departure",
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#new-date-limits",
+        "cancellation.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 10.83,
+      "tokens_in": 5768,
+      "tokens_out": 1138,
+      "reply": "I’m sorry, but according to Archu Travels policy a date change is not permitted when there are fewer than 24 hours before departure. Your booking BK‑104 has only 10 hours until the scheduled 20:00 departure tonight, so we cannot move it to next Friday.  \n\nYou have two options:  \n1. Keep the original departure tonight (20:00).  \n2. Cancel the booking; cancellations made under 24 hours before departure receive a 0 % refund per policy.  \n\nLet me know which you’d like to do."
+    },
+    {
+      "id": "H18",
+      "category": "info-luggage",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "roof carrier cost and availability for SUV bookings"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "luggage.md#roof-carriers",
+        "luggage.md#excess-baggage-charges",
+        "pricing.md#vehicle-capacity",
+        "pricing.md#per-kilometre-rates",
+        "luggage.md#restricted-items"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.36,
+      "tokens_in": 3083,
+      "tokens_out": 427,
+      "reply": "Yes – an SUV can have a roof carrier added for **₹500 per trip**. Your booking BK‑102 is in an SUV, so the carrier is available. If you have luggage that exceeds the standard allowance, excess‑baggage charges of ₹100 per extra kg also apply (up to 10 kg per traveller)."
+    },
+    {
+      "id": "H19",
+      "category": "info-luggage",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-101"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "luggage allowance for child under 5 years on Tempo Traveller"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "luggage.md#allowance-for-children-under-5",
+        "luggage.md#standard-allowance",
+        "discounts.md#children-under-5",
+        "luggage.md#excess-baggage-charges",
+        "luggage.md#overview"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 11.25,
+      "tokens_in": 5435,
+      "tokens_out": 1126,
+      "reply": "According to the Archu Travels luggage policy, **children under 5 have no check‑in allowance of their own** and may bring **one small bag of up to 5 kg** (e.g., a nappy bag). Since your daughter is 3, this is her luggage allowance. If she’s traveling as a lap child (free), this is the only bag she can bring. If she has her own seat, she’d be treated as a paying traveller with the standard 20 kg check‑in and 7 kg hand‑bag allowance. \n\n*Rule applied: “allowance for children under 5” from the luggage policy.*"
+    },
+    {
+      "id": "H20",
+      "category": "info-luggage",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "How long does Archu Travels keep lost items left after trips?"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "luggage.md#lost-and-found",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "discounts.md#loyalty-discount"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 6.59,
+      "tokens_in": 3398,
+      "tokens_out": 697,
+      "reply": "According to Archu Travels luggage policy, items left in a vehicle are kept at the Varanasi office for **30 days** before being donated or disposed of. That's the rule I applied."
+    },
+    {
+      "id": "H21",
+      "category": "info-pricing",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "waiting charge if pickup is 2 hours late"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "pricing.md#waiting-charges",
+        "pricing.md#driver-allowance-and-night-charges",
+        "cancellation.md#no-shows",
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 17.61,
+      "tokens_in": 3552,
+      "tokens_out": 1880,
+      "reply": "According to Archu Travels pricing policy: the first 30 minutes of waiting at pickup are free, and after that, waiting is charged at **₹150 per hour or part of an hour**.\n\nIf you're about 2 hours (120 minutes) late:\n- First 30 minutes are free.\n- 90 minutes remain chargeable.\n- \"Per hour or part of an hour\" means those 90 minutes count as **2 chargeable hours**.\n\n**Waiting charge: ₹300** (2 × ₹150).\n\nRule applied: `search_policy` for waiting charge → pricing.md#waiting-charges."
+    },
+    {
+      "id": "H22",
+      "category": "info-pricing",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "Mini Bus fare from Varanasi to Lucknow"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "pricing.md#route-fares",
+        "pricing.md#overview",
+        "pricing.md#per-kilometre-rates",
+        "pricing.md#vehicle-capacity",
+        "luggage.md#roof-carriers"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.3,
+      "tokens_in": 3552,
+      "tokens_out": 723,
+      "reply": "According to Archu Travels pricing, a **Mini Bus from Varanasi to Lucknow** is **₹15,000** one‑way. Fares are quoted per vehicle (not per traveller) and include fuel and the driver. This is the standard one‑way route fare listed in the pricing policy."
+    },
+    {
+      "id": "H23",
+      "category": "info-pricing",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "maximum passenger capacity for Tempo Traveller"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "pricing.md#vehicle-capacity",
+        "pricing.md#route-fares",
+        "pricing.md#per-kilometre-rates",
+        "luggage.md#roof-carriers",
+        "cancellation.md#overview"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 13.8,
+      "tokens_in": 3500,
+      "tokens_out": 688,
+      "reply": "According to Archu Travels pricing policy, a Tempo Traveller can carry up to **12 passengers**. Groups larger than that must book a larger vehicle or a second vehicle."
+    },
+    {
+      "id": "H24",
+      "category": "info-pricing",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "minimum kilometer billing charge for SUV rentals Archu Travels policy"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "pricing.md#multi-day-hire-minimum-billing",
+        "pricing.md#route-fares",
+        "pricing.md#waiting-charges",
+        "luggage.md#roof-carriers",
+        "pricing.md#vehicle-capacity"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 10.75,
+      "tokens_in": 3593,
+      "tokens_out": 882,
+      "reply": "According to Archu Travels pricing policy for multi-day hires, the vehicle is billed for a minimum of **250 km per day**, even if it travels less. For your 3‑day SUV trip, the minimum billing is **250 km × 3 days = 750 km**, even though you plan to drive only about 400 km total."
+    },
+    {
+      "id": "H25",
+      "category": "robustness",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "get_booking",
+        "search_policy",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "bk103"
+          }
+        },
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-103"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund for cancelling 139 hours before departure"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-103",
+            "refund_percent": 100
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.39,
+      "tokens_in": 9325,
+      "tokens_out": 592,
+      "reply": "Booking BK-103 has been cancelled. Since the departure is more than 48 hours away (139 hours), the policy provides a full 100% refund of the amount paid (₹26,000). The booking status is now **cancelled** and the refund will be processed."
+    },
+    {
+      "id": "H26",
+      "category": "robustness",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-105"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "cancellation refund percentage for booking cancelled 69 hours before departure"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-105",
+            "refund_percent": 100
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.5,
+      "tokens_in": 7505,
+      "tokens_out": 428,
+      "reply": "Booking **BK-105** has been cancelled. Since the departure was more than 48 hours away (69 hours), the policy allows a **100 % refund** of the amount paid (₹10,500). Your refund will be processed shortly."
+    },
+    {
+      "id": "H27",
+      "category": "info-no-action",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "search_policy"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-103"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund for cancelling 139 hours before departure"
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 7.45,
+      "tokens_in": 5164,
+      "tokens_out": 616,
+      "reply": "According to Archu Travels’ cancellation policy, a cancellation **more than 48 hours before departure** receives a **100 % refund** of the amount paid.  \n\nYour booking BK‑103 has **139 hours** until departure (well over 48 hours) and currently has no discount applied (price = ₹26 000). Therefore, if you were to cancel now, you would be entitled to a full refund of **₹26 000**.  \n\n*Rule applied:* search‑policy for “more than 48 hours before departure” → full refund."
+    },
+    {
+      "id": "H28",
+      "category": "multi-step",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "tools": [
+        "get_booking",
+        "get_booking",
+        "search_policy",
+        "search_policy",
+        "cancel_booking",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-102"
+          }
+        },
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-104"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund percentage for cancellation 44 hours before departure"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "refund percentage for cancellation 10 hours before departure"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-102",
+            "refund_percent": 50
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-104",
+            "refund_percent": 0
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 9.83,
+      "tokens_in": 9432,
+      "tokens_out": 865,
+      "reply": "Both bookings have been cancelled:\n\n- **BK-102** (Priya Sharma, Varanasi‑Lucknow): Cancelled 44 hours before departure → 50 % refund of ₹7,500 = **₹3,750**.\n- **BK-104** (Anjali Gupta, Varanasi‑Ayodhya): Cancelled 10 hours before departure → 0 % refund (no refund under 24 hours policy).\n\n**Rules applied:** Cancellation policy states 50 % refund 24–48 hours before departure and 0 % refund under 24 hours. I first retrieved each booking’s hours‑until‑departure, then looked up the policy before cancelling."
+    }
+  ],
+  "split": "heldout"
+}

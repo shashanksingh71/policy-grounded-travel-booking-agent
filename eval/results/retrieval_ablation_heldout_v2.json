@@ -1,0 +1,42 @@
+[
+  {
+    "config": "plain + vector-only",
+    "precision@3": 0.319,
+    "recall@3": 0.703,
+    "mrr": 0.677,
+    "ndcg@3": 0.638,
+    "n": 23
+  },
+  {
+    "config": "contextual + vector-only",
+    "precision@3": 0.333,
+    "recall@3": 0.797,
+    "mrr": 0.77,
+    "ndcg@3": 0.731,
+    "n": 23
+  },
+  {
+    "config": "contextual + hybrid",
+    "precision@3": 0.319,
+    "recall@3": 0.754,
+    "mrr": 0.757,
+    "ndcg@3": 0.695,
+    "n": 23
+  },
+  {
+    "config": "plain + hybrid + rerank",
+    "precision@3": 0.333,
+    "recall@3": 0.754,
+    "mrr": 0.715,
+    "ndcg@3": 0.685,
+    "n": 23
+  },
+  {
+    "config": "contextual + hybrid + rerank",
+    "precision@3": 0.362,
+    "recall@3": 0.841,
+    "mrr": 0.817,
+    "ndcg@3": 0.779,
+    "n": 23
+  }
+]

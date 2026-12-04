@@ -1,6 +1,6 @@
 """Central configuration — the one place that knows which provider and models this project uses.
 
-Everything that differs between the NVIDIA and Groq editions of this project lives here
+Everything provider-specific (NVIDIA NIM, model ids) lives here
 or in agent/llm.py.
 """
 from __future__ import annotations
@@ -32,12 +32,15 @@ RESULTS_DIR = EVAL_DIR / "results"
 PROVIDER = "nvidia-nim"
 API_KEY_ENV = "NVIDIA_API_KEY"
 
-# Model that runs the agent by default. Nemotron 3.5 Super is the default because the free NIM
-# trial endpoint for Nemotron 3 Ultra slowed to ~38 s per task on 2026-12-04 (see README → Results).
+# Model that runs the agent by default. Nemotron 3.5 Super matches Nemotron 3 Ultra's accuracy on the
+# held-out set at ~1/7 of the latency on the free NIM trial (8 s vs 54 s per task; see eval/HELDOUT.md).
 AGENT_MODEL = os.getenv("AGENT_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
 # Comparison model for Part 7: the frontier-scale Nemotron 3 Ultra.
 # (nemotron-3-super-120b-a12b and nemotron-3-nano-30b-a3b reached end of life on NIM in Sep/Oct 2026.)
 COMPARE_MODEL = os.getenv("COMPARE_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
+# Small, cheap comparison model: as accurate as Super on held-out v2 after the v6 fixes, but ~2.5x slower
+# on the free trial (it writes ~2x the tokens) and 82% vs 89-93% on held-out v1.
+SMALL_MODEL = os.getenv("SMALL_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 # Model that writes the contextual prefixes (Part 4.2). Offline bulk job, run with thinking off.
 CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
 # Nemotron 3's reasoning ("thinking") mode for the agent: better decisions, slower replies.
@@ -48,6 +51,7 @@ MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "4096"))  # room for reas
 MODEL_LABELS = {
     "nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 3 Ultra 550B (NIM)",
     "nvidia/nemotron-3.5-super-vl-120b-a12b": "Nemotron 3.5 Super VL 120B (NIM)",
+    "nvidia/nemotron-3.5-lightning-30b-a3b": "Nemotron 3.5 Lightning 30B (NIM)",
 }
 
 # ---- Local retrieval models (free, run on your CPU) -------------------------------

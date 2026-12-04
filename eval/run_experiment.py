@@ -27,6 +27,7 @@ from eval.harness import RETRIEVAL_CONFIGS, load_tasks, run_eval, slug  # noqa: 
 CONFIGS = [
     (config.AGENT_MODEL, "full"),
     (config.COMPARE_MODEL, "full"),
+    (config.SMALL_MODEL, "full"),
     (config.AGENT_MODEL, "no-rerank"),
     (config.AGENT_MODEL, "vector-only"),
     (config.AGENT_MODEL, "no-context"),

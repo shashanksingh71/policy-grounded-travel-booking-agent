@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import time
 
+import requests
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
 
 import config
@@ -34,10 +35,16 @@ def get_bulk_model(model_name: str | None = None):
     return get_chat_model(model_name or config.CONTEXT_MODEL).with_thinking_mode(enabled=False)
 
 
-def _retryable(exc: Exception) -> bool:
+def is_transient(exc: Exception) -> bool:
+    """Rate limits, 5xx and network failures: worth retrying, and never the model's fault.
+
+    ChatNVIDIA uses `requests`, whose ConnectionError/Timeout are NOT subclasses of the
+    builtin ConnectionError/TimeoutError, so they are checked explicitly.
+    """
     text = str(exc)[:300]
     codes = ("[429]", "429 ", "[500]", "[502]", "[503]", "[504]", "Too Many Requests")
-    return any(code in text for code in codes) or isinstance(exc, (TimeoutError, ConnectionError))
+    network = (TimeoutError, ConnectionError, requests.exceptions.ConnectionError, requests.exceptions.Timeout)
+    return any(code in text for code in codes) or isinstance(exc, network)
 
 
 def invoke_model(model, messages):
@@ -47,7 +54,7 @@ def invoke_model(model, messages):
         try:
             return model.invoke(messages)
         except Exception as exc:  # noqa: BLE001
-            if attempt == config.MAX_RETRIES or not _retryable(exc):
+            if attempt == config.MAX_RETRIES or not is_transient(exc):
                 raise
             time.sleep(delay)
             delay = min(delay * 2, 60)

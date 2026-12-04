@@ -17,3 +17,6 @@ __pycache__/
 # per-run eval transcripts (large, regenerated on every run)
 eval/results/transcripts/
 eval/results/runs/
+
+# Streamlit secrets (API keys on Streamlit Cloud)
+.streamlit/secrets.toml

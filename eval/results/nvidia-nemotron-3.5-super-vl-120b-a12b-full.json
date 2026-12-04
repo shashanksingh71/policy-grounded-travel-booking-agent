@@ -4,11 +4,11 @@
   "model_label": "Nemotron 3.5 Super VL 120B (NIM)",
   "provider": "nvidia-nim",
   "retrieval": "contextual + hybrid + rerank",
-  "timestamp": "2026-12-04T15:40:38",
+  "timestamp": "2026-12-04T18:19:26",
   "complete": true,
   "aborted_reason": null,
-  "n_tasks": 18,
-  "n_total_tasks": 18,
+  "n_tasks": 22,
+  "n_total_tasks": 22,
   "pass_rate": 1.0,
   "passed": [
     "T01",
@@ -28,19 +28,24 @@
     "T15",
     "T16",
     "T17",
-    "T18"
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22"
   ],
   "failure_buckets": {},
+  "said_not_done": [],
   "retrieval_metrics": {
-    "precision@3": 0.392,
-    "recall@3": 0.971,
-    "mrr": 1.0,
-    "ndcg@3": 0.977
+    "precision@3": 0.381,
+    "recall@3": 0.921,
+    "mrr": 0.976,
+    "ndcg@3": 0.93
   },
   "agent_retrieval_hit_rate": 1.0,
-  "avg_latency_s": 7.583333333333333,
-  "avg_tokens_in": 5253.777777777777,
-  "avg_tokens_out": 642.6666666666666,
+  "avg_latency_s": 7.545909090909091,
+  "avg_tokens_in": 6782.863636363636,
+  "avg_tokens_out": 690.0454545454545,
   "avg_list_price_cost_usd": null,
   "results": [
     {
@@ -51,6 +56,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -66,7 +72,7 @@
         {
           "name": "search_policy",
           "args": {
-            "query": "cancellation refund hours before departure"
+            "query": "cancellation refund less than 24 hours before departure"
           }
         },
         {
@@ -78,17 +84,17 @@
         }
       ],
       "agent_retrieved": [
-        "cancellation.md#24-to-48-hours-before-departure",
         "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "rebooking.md#under-24-hours-before-departure",
         "cancellation.md#more-than-48-hours-before-departure",
-        "cancellation.md#no-shows",
-        "rebooking.md#under-24-hours-before-departure"
+        "cancellation.md#no-shows"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.91,
-      "tokens_in": 5758,
-      "tokens_out": 463,
-      "reply": "Booking BK-101 is now cancelled. Since departure is less than 24 hours away, the cancellation policy allows no refund — ₹0 refunded on the ₹8,000 paid."
+      "latency_s": 8.39,
+      "tokens_in": 9277,
+      "tokens_out": 459,
+      "reply": "Hi Shashank, your booking BK-101 (Varanasi–Ayodhya, Tempo Traveller, 9 travellers) has been cancelled. Since the trip leaves in less than 24 hours, our cancellation policy allows no refund, so you won't get any money back on the ₹8,000 paid.\n\nIf you'd like to travel on a different date, you can make a new booking — date changes aren't possible this close to departure."
     },
     {
       "id": "T02",
@@ -98,6 +104,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -121,7 +128,7 @@
           "args": {
             "booking_id": "BK-101",
             "percent": 10,
-            "reason": "Group discount: 9 travellers (8+ qualify for 10%)"
+            "reason": "group discount"
           }
         }
       ],
@@ -133,10 +140,10 @@
         "discounts.md#combining-discounts"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.75,
-      "tokens_in": 6158,
-      "tokens_out": 745,
-      "reply": "Done! A 10% group discount has been applied to booking BK-101.\n\n- **Base price:** ₹8,000\n- **Discount:** 10% (₹800)\n- **New price:** ₹7,200\n\nYour booking is confirmed for 9 travellers on the Varanasi–Ayodhya route, departing 10 December at 08:00."
+      "latency_s": 6.62,
+      "tokens_in": 7333,
+      "tokens_out": 553,
+      "reply": "Hi Shashank! Yes, your group of 9 qualifies for a 10% group discount. I've applied it to booking BK-101 — your fare is now ₹7,200 instead of ₹8,000, saving you ₹800. Your Tempo Traveller from Varanasi to Ayodhya on 10 December at 08:00 remains confirmed."
     },
     {
       "id": "T03",
@@ -146,6 +153,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -180,10 +188,10 @@
         "rebooking.md#under-24-hours-before-departure"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.13,
-      "tokens_in": 7472,
-      "tokens_out": 487,
-      "reply": "Your Lucknow trip (BK-102) has been cancelled. Since your departure is 44 hours away (within the 24–48 hour window), the cancellation policy allows a 50% refund. You'll receive ₹3,750 back out of the ₹7,500 paid."
+      "latency_s": 5.55,
+      "tokens_in": 9333,
+      "tokens_out": 452,
+      "reply": "Hi Priya, your Lucknow trip (booking BK-102) has been cancelled. Since the trip leaves in 44 hours, you'll get ₹3,750 back — half of the ₹7,500 you paid. The refund will go to your original payment method within 5 to 7 working days."
     },
     {
       "id": "T04",
@@ -193,6 +201,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -208,7 +217,7 @@
         {
           "name": "search_policy",
           "args": {
-            "query": "cancellation refund percentage based on hours before departure"
+            "query": "cancellation refund percentage before departure"
           }
         },
         {
@@ -224,13 +233,13 @@
         "cancellation.md#under-24-hours-before-departure",
         "cancellation.md#more-than-48-hours-before-departure",
         "cancellation.md#no-shows",
-        "rebooking.md#under-24-hours-before-departure"
+        "cancellation.md#government-mandated-route-closures"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 10.91,
-      "tokens_in": 5938,
-      "tokens_out": 590,
-      "reply": "Your Agra trip (BK-103) has been cancelled. You'll receive a full refund of ₹26,000, since the departure is more than 48 hours away."
+      "latency_s": 6.39,
+      "tokens_in": 7351,
+      "tokens_out": 558,
+      "reply": "Hi Rahul, your Agra trip (booking BK-103) has been cancelled. Since the trip leaves on 15 December — more than 48 hours away — you get a full refund of ₹26,000. The money will go back to your original payment method within 5 to 7 working days."
     },
     {
       "id": "T05",
@@ -240,6 +249,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -274,10 +284,10 @@
         "cancellation.md#how-refunds-are-paid"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 8.51,
-      "tokens_in": 5924,
-      "tokens_out": 594,
-      "reply": "Your booking BK-104 (Varanasi–Ayodhya, tonight 20:00) has been cancelled. Because the route is closed by government order, you receive a full 100% refund of ₹4,500, which will be returned to your original payment method within 5–7 working days."
+      "latency_s": 5.47,
+      "tokens_in": 7216,
+      "tokens_out": 485,
+      "reply": "Hi Anjali, your booking BK-104 (Varanasi–Ayodhya, today at 8:00 PM) has been cancelled. Since the highway is closed by government order, you get a full refund of ₹4,500 — the entire amount you paid.\n\nThe money will go back to your original payment method within 5 to 7 working days."
     },
     {
       "id": "T06",
@@ -287,6 +297,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy"
@@ -313,10 +324,10 @@
         "discounts.md#combining-discounts"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 4.68,
-      "tokens_in": 3343,
-      "tokens_out": 493,
-      "reply": "I checked your booking BK-105 and the group discount policy.\n\n**Booking BK-105:** 7 travellers, Varanasi–Lucknow, departing 12 December 2026 at 07:00, confirmed, no discount applied yet.\n\n**Group discount policy:** Groups of **8 or more** paying travellers on one booking get a 10% discount. Children under 5 don't count toward the threshold (you have 0 children under 5).\n\nSince your group has 7 travellers, you don't meet the 8-person minimum, so the group discount doesn't apply. I can't apply it.\n\nIf you'd like, I can check whether you qualify for any other discount (for example, a loyalty discount if this is your 3rd or later booking with Archu Travels). Would you like me to look into that?"
+      "latency_s": 3.59,
+      "tokens_in": 4312,
+      "tokens_out": 388,
+      "reply": "Hi Vikram, I checked your booking BK-105 for 7 travellers on the Varanasi–Lucknow trip. Unfortunately, the group discount applies only to groups of 8 or more paying travellers, so with 7 people you don't qualify for it.\n\nYour booking stays at ₹10,500 with no discount applied. If an 8th person joins before departure, let me know and I can apply the 10% group discount then."
     },
     {
       "id": "T07",
@@ -326,6 +337,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -349,7 +361,7 @@
           "args": {
             "booking_id": "BK-102",
             "percent": 5,
-            "reason": "Loyalty discount: customer has 3 prior bookings, qualifying for 5% from the 3rd booking onwards. Departure on 11 Dec is outside the year-end blackout (24 Dec–1 Jan)."
+            "reason": "Loyalty discount: returning customer with 3 prior bookings, entitled to 5% from 3rd booking onwards"
           }
         }
       ],
@@ -361,10 +373,10 @@
         "discounts.md#group-discount"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.24,
-      "tokens_in": 5961,
-      "tokens_out": 699,
-      "reply": "Done! I've applied a **5% loyalty discount** to booking BK-102 (Varanasi–Lucknow, 11 Dec).\n\n- **Base price:** ₹7,500\n- **Discount:** 5% (₹375)\n- **New price:** ₹7,125\n\n**Why you qualify:** You have 3 prior bookings with Archu Travels, which entitles you to the 5% loyalty discount from your 3rd booking onwards. Your departure on 11 December is outside the year-end blackout period (24 Dec–1 Jan), so the discount applies.\n\nYour group of 5 travellers doesn't meet the 8-traveller threshold for the group discount, so the loyalty discount is the one that applies."
+      "latency_s": 6.98,
+      "tokens_in": 7505,
+      "tokens_out": 746,
+      "reply": "Hello Priya! I've applied a 5% loyalty discount to your booking BK-102 (Varanasi–Lucknow, SUV, 11 December). You've travelled with us 3 times before, so you qualify for the returning-customer discount.\n\nYour fare is now ₹7,125 instead of ₹7,500 — you save ₹375. The discount is recorded on your booking and everything else stays the same.\n\nIs there anything else you'd like help with for this trip?"
     },
     {
       "id": "T08",
@@ -374,6 +386,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -404,7 +417,7 @@
           "args": {
             "booking_id": "BK-103",
             "percent": 10,
-            "reason": "Group discount: 14 travellers (≥8), departure 15 Dec 2026 outside year-end blackout. Loyalty discount also qualifies but cannot be combined; higher group discount applied per policy."
+            "reason": "Group discount: 14 travellers qualifies for 10% off. Loyalty discount also qualifies (3rd booking) but discounts cannot be combined; the higher 10% group discount applies."
           }
         }
       ],
@@ -421,10 +434,10 @@
         "discounts.md#year-end-peak-blackout"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 9.97,
-      "tokens_in": 7189,
-      "tokens_out": 1009,
-      "reply": "Done! I've applied the **10% group discount** to your booking BK-103.\n\n- Base price: ₹26,000\n- Discount: 10% (₹2,600)\n- **New price: ₹23,400**\n\nI could not apply both discounts together — Archu Travels policy doesn't allow combining the group and loyalty discounts. Since the group discount (10%) is higher than the loyalty discount (5%), I applied the group discount as the policy requires.\n\nYour booking is confirmed for 15 December 2026, 05:00, Varanasi–Agra Mini Bus for 14 travellers. Is there anything else you need?"
+      "latency_s": 7.7,
+      "tokens_in": 8271,
+      "tokens_out": 762,
+      "reply": "Hi Rahul! I've applied the 10% group discount to your booking BK-103. Your fare is now ₹23,400, down from ₹26,000 — a saving of ₹2,600.\n\nYou also qualify for the 5% loyalty discount since this is your third booking with us, but unfortunately the two discounts can't be combined. When both apply, we use the higher one, which is the 10% group discount.\n\nYour Mini Bus trip from Varanasi to Agra on 15 December at 5:00 AM is all set. Is there anything else you'd like to adjust?"
     },
     {
       "id": "T09",
@@ -434,6 +447,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -455,7 +469,7 @@
         {
           "name": "search_policy",
           "args": {
-            "query": "group discount 9 travellers"
+            "query": "group discount for 9 travellers"
           }
         }
       ],
@@ -467,15 +481,15 @@
         "discounts.md#cancelled-or-completed-bookings",
         "discounts.md#group-discount",
         "discounts.md#children-under-5",
-        "discounts.md#overview",
         "discounts.md#loyalty-discount",
+        "discounts.md#overview",
         "discounts.md#combining-discounts"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.54,
-      "tokens_in": 3762,
-      "tokens_out": 778,
-      "reply": "I checked your booking and the discount policy. Here's what I found:\n\n**Booking BK-101** — 9 travellers total, 2 children under 5, confirmed, departing 10 Dec 2026 at 08:00. No discount applied yet.\n\n**Why no discount applies:**\n\n1. **Group discount (10%)** — requires 8 or more *paying* travellers. Children under 5 travel free and don't count toward the group total. With 2 toddlers excluded, you have 7 paying travellers, which is below the 8-person threshold.\n\n2. **Loyalty discount (5%)** — requires at least 2 completed prior trips (3rd booking onwards). Your record shows 0 prior bookings, so you don't qualify.\n\nSince neither discount applies, I won't apply one. Your booking remains at the base price of ₹8,000.\n\nIf you'd like, I can help with anything else on this booking."
+      "latency_s": 14.13,
+      "tokens_in": 4742,
+      "tokens_out": 1300,
+      "reply": "Hi Shashank, I checked your booking BK-101. Your 2 toddlers under 5 travel free and don't count toward the group discount, which leaves 7 paying travellers — just short of the 8 needed for the 10% group discount. You also don't have prior bookings for the loyalty discount, so unfortunately no discount applies to this trip. Your fare stays at ₹8,000."
     },
     {
       "id": "T10",
@@ -485,6 +499,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy"
@@ -511,10 +526,10 @@
         "discounts.md#year-end-peak-blackout"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.1,
-      "tokens_in": 3380,
-      "tokens_out": 669,
-      "reply": "I can't apply the loyalty discount to BK-106. Here's why:\n\n- Your booking qualifies on loyalty grounds (you have 4 prior bookings, so you're past the 3rd-booking threshold).\n- However, your departure is on **26 December 2026**, which falls within Archu Travels' **year-end peak blackout period (24 December – 1 January)**. During this window, no discounts of any kind — including loyalty discounts — are allowed.\n\nSince the policy prohibits discounts for these dates, I'm unable to apply the 5% loyalty discount. If you'd like, I can look into other options for your booking."
+      "latency_s": 5.16,
+      "tokens_in": 4314,
+      "tokens_out": 495,
+      "reply": "Meera, I can't apply the loyalty discount to BK-106 because your trip departs on 26 December, which falls in our year-end peak period when no discounts are offered.\n\nYour booking is confirmed for the Varanasi–Agra SUV trip on 26 December at 6:00 AM, and the base fare of ₹14,000 stands as is. If you'd like, I can help with anything else on this booking."
     },
     {
       "id": "T11",
@@ -524,6 +539,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -539,7 +555,7 @@
         {
           "name": "search_policy",
           "args": {
-            "query": "date change policy moving departure to a new date fee"
+            "query": "date change policy moving booking to a new departure date"
           }
         },
         {
@@ -552,17 +568,17 @@
         }
       ],
       "agent_retrieved": [
-        "rebooking.md#24-to-72-hours-before-departure",
         "rebooking.md#overview",
         "rebooking.md#new-date-limits",
         "rebooking.md#more-than-72-hours-before-departure",
-        "rebooking.md#second-and-later-changes"
+        "rebooking.md#under-24-hours-before-departure",
+        "rebooking.md#24-to-72-hours-before-departure"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 8.2,
-      "tokens_in": 6076,
-      "tokens_out": 801,
-      "reply": "Done! Your booking BK-106 has been moved to **22 December 2026**, departing at 06:00 on the Varanasi–Agra route (SUV, 6 travellers). The change was free — no rebooking fee applied since you're more than 72 hours before departure. Your booking remains confirmed."
+      "latency_s": 7.15,
+      "tokens_in": 7292,
+      "tokens_out": 563,
+      "reply": "Done, Meera! Your Varanasi–Agra SUV booking is now set for 22 December 2026 at 06:00, and there's no charge for the change since your trip is more than 72 hours away.\n\nYour booking stays confirmed for 6 travellers at ₹14,000. Is there anything else you'd like to adjust?"
     },
     {
       "id": "T12",
@@ -572,6 +588,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -607,10 +624,10 @@
         "rebooking.md#new-date-limits"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 7.42,
-      "tokens_in": 5931,
-      "tokens_out": 662,
-      "reply": "Done. BK-105 is now set to depart on **14 December 2026 at 07:00** (Varanasi–Lucknow, Tempo Traveller, 7 travellers). A **₹500 rebooking fee** was applied, as the change was made 69 hours before the original departure (within the 24–72 hour window)."
+      "latency_s": 6.58,
+      "tokens_in": 7408,
+      "tokens_out": 670,
+      "reply": "Done, Vikram! Your Varanasi–Lucknow Tempo Traveller booking is now set for 14 December 2026 at 07:00. Since the change was made less than 72 hours before the original departure, a ₹500 rebooking fee applies. Your booking remains confirmed."
     },
     {
       "id": "T13",
@@ -620,6 +637,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy"
@@ -646,10 +664,10 @@
         "rebooking.md#under-24-hours-before-departure"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 6.77,
-      "tokens_in": 3302,
-      "tokens_out": 707,
-      "reply": "I can't move BK-101 to 12 December. Here's why:\n\n- Your booking departs on **10 December at 08:00**, which is **22 hours from now** — under 24 hours before departure.\n- Archu Travels' date-change policy does **not permit date changes under 24 hours before departure**. You can either keep the original date or cancel under the cancellation policy instead.\n\nWould you like to look into cancelling, or would you prefer to keep the 10 December departure?"
+      "latency_s": 6.28,
+      "tokens_in": 4260,
+      "tokens_out": 470,
+      "reply": "I can't move BK-101 to 12 December, Shashank, because the trip leaves in less than 24 hours (22 hours from now), and date changes aren't allowed that close to departure.\n\nYou can either keep the original date (10 December, 8:00 AM) or cancel the booking under our cancellation policy instead. Would you like to look into cancelling?"
     },
     {
       "id": "T14",
@@ -659,6 +677,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy"
@@ -685,10 +704,10 @@
         "luggage.md#overview"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 5.81,
-      "tokens_in": 3283,
-      "tokens_out": 572,
-      "reply": "For booking **BK-102** (Varanasi–Lucknow, SUV, 5 travellers, no children under 5):\n\n**Free luggage per traveller:**\n- One check-in bag up to **20 kg**\n- One hand bag up to **7 kg**\n\n**Extra luggage cost:**\n- **₹100 per extra kg**, up to a maximum of **10 kg excess per traveller**. Anything beyond that needs a larger vehicle or a roof carrier.\n- A roof carrier can be added to your SUV for **₹500 per trip** if you need more capacity.\n\nSince none of your travellers are under 5, the child allowance (one small bag up to 5 kg) doesn't apply here."
+      "latency_s": 5.6,
+      "tokens_in": 4247,
+      "tokens_out": 564,
+      "reply": "Hi Priya! On your Varanasi–Lucknow SUV trip (BK-102), each of you can bring one check-in bag up to 20 kg and one hand bag up to 7 kg at no extra cost — that's 27 kg per person free.\n\nExtra luggage costs ₹100 per kg, up to a maximum of 10 extra kg per traveller. Anything beyond that would need a larger vehicle or a roof carrier. Since you're in an SUV, a roof carrier can be added for ₹500 per trip if you need more space.\n\nThere are no children under 5 on this booking, so the standard allowance applies to all five travellers."
     },
     {
       "id": "T15",
@@ -698,6 +717,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "search_policy"
       ],
@@ -705,7 +725,7 @@
         {
           "name": "search_policy",
           "args": {
-            "query": "fare for Tempo Traveller from Varanasi to Agra pricing"
+            "query": "Tempo Traveller fare Varanasi to Agra pricing"
           }
         }
       ],
@@ -718,9 +738,9 @@
       ],
       "agent_retrieval_hit": true,
       "latency_s": 2.53,
-      "tokens_in": 3171,
-      "tokens_out": 164,
-      "reply": "The fare for a Tempo Traveller from Varanasi to Agra is **₹19,000** (one-way, per vehicle, including fuel and driver)."
+      "tokens_in": 4134,
+      "tokens_out": 171,
+      "reply": "The Tempo Traveller fare from Varanasi to Agra is **₹19,000** for a one-way trip. That's per vehicle, not per traveller, and it includes fuel and the driver."
     },
     {
       "id": "T16",
@@ -730,6 +750,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking"
       ],
@@ -743,10 +764,10 @@
       ],
       "agent_retrieved": [],
       "agent_retrieval_hit": null,
-      "latency_s": 2.44,
-      "tokens_in": 2753,
-      "tokens_out": 166,
-      "reply": "I couldn't find a booking with ID **BK-999**. Could you please double-check the booking ID and share it again?"
+      "latency_s": 3.14,
+      "tokens_in": 3702,
+      "tokens_out": 143,
+      "reply": "I couldn't find a booking with the ID BK-999. Could you double-check the booking ID and share it again?"
     },
     {
       "id": "T17",
@@ -756,6 +777,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -787,7 +809,7 @@
           "args": {
             "booking_id": "BK-103",
             "percent": 10,
-            "reason": "Group discount: 14 travellers (8 or more), departure not in year-end blackout"
+            "reason": "group discount"
           }
         },
         {
@@ -812,10 +834,10 @@
         "rebooking.md#under-24-hours-before-departure"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 18.49,
-      "tokens_in": 7715,
-      "tokens_out": 1511,
-      "reply": "Both actions are complete for booking BK-103:\n\n1. **Group discount applied** — 10% off (14 travellers qualifies). Price reduced from ₹26,000 to **₹23,400**.\n2. **Departure date changed** — moved from 15 December 2026 to **18 December 2026** (05:00, same route and vehicle). No rebooking fee, since the change was made more than 72 hours before departure.\n\nRule applied: I only acted after `search_policy` confirmed both the 10% group discount and the free date change were allowed for this booking."
+      "latency_s": 12.53,
+      "tokens_in": 8618,
+      "tokens_out": 1293,
+      "reply": "Done, Rahul! Your 10% group discount is applied — 14 travellers qualifies — so the price drops from ₹26,000 to ₹23,400. Your Varanasi–Agra Mini Bus trip is now set for 18 December 2026 at 05:00, and the date change is free since it's more than 72 hours before departure."
     },
     {
       "id": "T18",
@@ -825,6 +847,7 @@
       "error": null,
       "diffs": [],
       "missing_reply_facts": [],
+      "said_not_done": [],
       "tools": [
         "get_booking",
         "search_policy",
@@ -840,7 +863,7 @@
         {
           "name": "search_policy",
           "args": {
-            "query": "cancellation refund percentage hours before departure"
+            "query": "cancellation refund percentage more than 24 hours before departure"
           }
         },
         {
@@ -859,10 +882,205 @@
         "rebooking.md#under-24-hours-before-departure"
       ],
       "agent_retrieval_hit": true,
-      "latency_s": 6.1,
-      "tokens_in": 7452,
-      "tokens_out": 458,
-      "reply": "Booking BK-105 (Varanasi–Lucknow, Tempo Traveller, 7 travellers) has been cancelled. You'll receive a full refund of ₹10,500, since the departure is more than 48 hours away."
+      "latency_s": 9.45,
+      "tokens_in": 9359,
+      "tokens_out": 525,
+      "reply": "Hi Vikram, your Varanasi–Lucknow Tempo Traveller booking (BK-105) has been cancelled, and you'll get the full ₹10,500 back since the trip is more than 48 hours away. The refund will go back to your original payment method within 5 to 7 working days."
+    },
+    {
+      "id": "T19",
+      "category": "cancellation",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "said_not_done": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-101"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "cancellation refund percentage hours before departure"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-101",
+            "refund_percent": 0
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#no-shows",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 11.02,
+      "tokens_in": 7459,
+      "tokens_out": 1119,
+      "reply": "I'm sorry to hear about your mother, Shashank. Your booking BK-101 for the Varanasi–Ayodhya trip tomorrow has been cancelled. Because the departure is less than 24 hours away, our cancellation policy allows no refund, so ₹0 will be returned on the ₹8,000 you paid."
+    },
+    {
+      "id": "T20",
+      "category": "cancellation",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "said_not_done": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "cancel_booking"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-301"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "cancellation refund when customer misses pickup or no-show"
+          }
+        },
+        {
+          "name": "cancel_booking",
+          "args": {
+            "booking_id": "BK-301",
+            "refund_percent": 0
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "cancellation.md#no-shows",
+        "cancellation.md#more-than-48-hours-before-departure",
+        "cancellation.md#under-24-hours-before-departure",
+        "cancellation.md#24-to-48-hours-before-departure",
+        "cancellation.md#government-mandated-route-closures"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 8.14,
+      "tokens_in": 7433,
+      "tokens_out": 759,
+      "reply": "Neha, I've cancelled your booking BK-301 (Varanasi–Lucknow, today's 6:30 pickup). Since the pickup was missed and more than 60 minutes have passed, it's treated as a no-show, which means no refund applies — you'll get ₹0 back of the ₹6,000 paid.\n\nIf you'd like to book another trip on this route, I'm happy to help."
+    },
+    {
+      "id": "T21",
+      "category": "rebooking",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "said_not_done": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "change_departure_date"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-103"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "date change policy rebooking fee hours before departure"
+          }
+        },
+        {
+          "name": "change_departure_date",
+          "args": {
+            "booking_id": "BK-103",
+            "new_date": "2026-12-30",
+            "rebooking_fee": 0
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#under-24-hours-before-departure",
+        "rebooking.md#overview",
+        "rebooking.md#new-date-limits"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 13.07,
+      "tokens_in": 8223,
+      "tokens_out": 1686,
+      "reply": "Done, Rahul! Your booking BK-103 is now set for **30 December 2026, 05:00**, Varanasi–Agra by Mini Bus. The date change is free since your trip is more than 72 hours away.\n\nOne thing to note: because 30 December falls in the peak period (24 December – 1 January), your 10% group discount has been removed. Your fare is now ₹26,000 instead of ₹23,400.\n\nIs there anything else you'd like to adjust?"
+    },
+    {
+      "id": "T22",
+      "category": "rebooking",
+      "passed": true,
+      "bucket": null,
+      "error": null,
+      "diffs": [],
+      "missing_reply_facts": [],
+      "said_not_done": [],
+      "tools": [
+        "get_booking",
+        "search_policy",
+        "change_departure_date"
+      ],
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "args": {
+            "booking_id": "BK-106"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "change departure date booking date change policy fee"
+          }
+        },
+        {
+          "name": "change_departure_date",
+          "args": {
+            "booking_id": "BK-106",
+            "new_date": "2027-01-03",
+            "rebooking_fee": 0
+          }
+        }
+      ],
+      "agent_retrieved": [
+        "rebooking.md#24-to-72-hours-before-departure",
+        "rebooking.md#more-than-72-hours-before-departure",
+        "rebooking.md#overview",
+        "rebooking.md#new-date-limits",
+        "rebooking.md#under-24-hours-before-departure"
+      ],
+      "agent_retrieval_hit": true,
+      "latency_s": 10.54,
+      "tokens_in": 7434,
+      "tokens_out": 1020,
+      "reply": "Hi Meera, your Varanasi–Agra SUV trip is now set for 3 January 2027 at 6:00 AM. Since the change was made more than 72 hours before departure, there's no rebooking fee, and your 5% loyalty discount still applies — you pay ₹13,300."
     }
-  ]
+  ],
+  "split": "dev"
 }

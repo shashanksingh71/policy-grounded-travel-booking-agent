@@ -7,11 +7,28 @@ agent recover and explain the problem to the customer.
 from __future__ import annotations
 
 from datetime import date, datetime
+from functools import lru_cache
 
 from langchain_core.tools import tool
 
 import config
 from agent.state import DB
+
+
+MAX_DATE_SHIFT_DAYS = 90  # rebooking.md#new-date-limits
+
+
+@lru_cache(maxsize=None)
+def policy_text(chunk_id: str) -> str:
+    """The body of one policy section, read from policies/ (e.g. "cancellation.md#how-refunds-are-paid")."""
+    from retrieval.chunking import chunk_all
+
+    return next(c["text"] for c in chunk_all() if c["chunk_id"] == chunk_id)
+
+
+def in_peak_period(d: date) -> bool:
+    """24 December - 1 January inclusive (discounts.md#year-end-peak-blackout, rebooking.md#new-date-limits)."""
+    return (d.month == 12 and d.day >= 24) or (d.month == 1 and d.day == 1)
 
 
 def _departure(record: dict) -> datetime:
@@ -85,6 +102,10 @@ def cancel_booking(booking_id: str, refund_percent: float) -> dict:
     record["refund_percent"] = refund_percent
     view = _view(booking_id)
     view["refund_amount"] = round(view["price_after_discount"] * refund_percent / 100, 2)
+    if refund_percent > 0:
+        # Quoted from the policy document (single source of truth) so the reply can tell the customer
+        # when the money arrives without an extra search.
+        view["refund_payment"] = policy_text("cancellation.md#how-refunds-are-paid")
     return view
 
 
@@ -103,9 +124,25 @@ def change_departure_date(booking_id: str, new_date: str, rebooking_fee: float) 
         return {"error": f"new_date must be YYYY-MM-DD, got {new_date!r}"}
     if parsed < config.NOW.date():
         return {"error": "new_date is in the past"}
-    DB[booking_id]["departure_date"] = parsed.isoformat()
-    DB[booking_id]["rebooking_fee"] = rebooking_fee
-    return _view(booking_id)
+    record = DB[booking_id]
+    original = date.fromisoformat(record["departure_date"])
+    if (parsed - original).days > MAX_DATE_SHIFT_DAYS:
+        return {"error": f"new_date is more than {MAX_DATE_SHIFT_DAYS} days after the original date "
+                         f"({original.isoformat()}); the date-change policy does not allow it."}
+    record["departure_date"] = parsed.isoformat()
+    record["rebooking_fee"] = rebooking_fee
+    removed = None
+    # Deterministic side effect of rebooking.md#new-date-limits, enforced here rather than left to
+    # the prompt: the v5 agent intermittently announced the removal without doing it (held-out H15).
+    if in_peak_period(parsed) and record["discount_applied"]:
+        removed = record["discount_applied"]
+        record["discount_applied"] = 0
+        record["discount_reason"] = "Removed: new date is in the 24 Dec - 1 Jan peak period"
+    view = _view(booking_id)
+    if removed:
+        view["discount_removed"] = (f"The {removed:g}% discount was removed because the new date falls in "
+                                    f"the 24 December - 1 January peak period. Tell the customer.")
+    return view
 
 
 BOOKING_TOOLS = [get_booking, apply_discount, cancel_booking, change_departure_date]
